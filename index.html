@@ -36,6 +36,8 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.1}
 .ev b{font-weight:500;display:block}
 .ev small{color:var(--mute);font-size:13px}
 .dot{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:600 11px var(--sans);display:grid;place-items:center}
+.up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.up h3{font:500 20px var(--serif);margin-bottom:2px}.up h3+small{display:block;color:var(--mute);font-size:13px;margin-bottom:10px}.ue{border-left:3px solid var(--c);padding:2px 0 2px 10px;margin-bottom:10px}.ue b{display:block;font-weight:500;font-size:15px;line-height:1.3}.ue small{color:var(--mute);font-size:12.5px}@media(max-width:600px){.up{grid-template-columns:1fr}}
+.wx{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)}.wx .lbl{font-size:14px;opacity:.75;margin-bottom:10px}.wx-now{display:flex;align-items:center;gap:16px}.wx-i{font-size:clamp(48px,5vw,68px);line-height:1}.wx-t{font:400 clamp(38px,4.5vw,56px)/1 var(--serif);color:#fff}.wx-d{opacity:.9;font-size:15px;margin-top:4px}.wx-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.wx-next div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;font-size:14px}.wx-next b{display:block;font-weight:500;opacity:.8;margin-bottom:2px}.wx-next span{font-size:22px;margin-right:6px;vertical-align:middle}
 .day2{margin:18px 0 4px;font:500 20px var(--serif);color:var(--mute)}
 .empty{color:var(--mute);padding:8px 0}
 .snap{background:var(--green);color:#e8f1ee;border-color:var(--green)}
@@ -80,7 +82,6 @@ a.meal{color:inherit;text-decoration:none}
 <main>
 <header>
   <div class="tools">
-    <span class="pill" id="wx">…</span>
     <button class="pill" id="rbtn">Refresh</button>
     <button class="pill" id="gbtn">Connect Google</button>
     <div class="chips" id="chips"></div>
@@ -90,11 +91,12 @@ a.meal{color:inherit;text-decoration:none}
 <p class="sub" id="date"></p>
 <div class="grid">
   <div class="col">
-    <section class="card"><h2>Today’s rhythm</h2><div id="rhythm"></div></section>
+    <section class="card"><h2>Today</h2><div id="rhythm"></div></section>
+    <section class="card"><h2>Upcoming</h2><div class="up" id="upcoming"></div></section>
     <section class="card"><h2>Dinners this week</h2><div class="week" id="week"></div></section>
   </div>
   <div class="col">
-    <section class="card snap"><h2>Family snapshot</h2><div class="clock" id="clock"></div><p id="tonight"></p></section>
+    <section class="card snap"><h2>Family snapshot</h2><div class="clock" id="clock"></div><p id="tonight"></p><div class="wx" id="wxbox"></div></section>
     <section class="card shop"><div class="hd"><h2>Shopping list</h2><button id="clear">Clear ticked</button></div><form id="add" class="add"><input id="item" placeholder="Add something…" aria-label="Add an item" autocomplete="off"><button class="pill">Add</button></form><div class="list" id="shop"></div><p class="note">A scratch list for the week. Add it to Bring when you’re ready to shop.</p></section>
   </div>
 </div>
@@ -137,12 +139,16 @@ function tick(){
   $('#hello').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}`;
   $('#date').textContent=n.toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'})+'. Here is everything your household needs today.';
 }
+const WX=c=>c===0?['☀️','Clear']:c===1?['🌤️','Mostly clear']:c===2?['⛅','Partly cloudy']:c===3?['☁️','Overcast']:c<50?['🌫️','Fog']:c<60?['🌦️','Drizzle']:c<70?['🌧️','Rain']:c<80?['❄️','Snow']:c<90?['🌦️','Showers']:['⛈️','Thunderstorms'];
 async function weather(){
+  const box=$('#wxbox');
   try{
-    const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}&current=temperature_2m,weather_code&timezone=auto`)).json();
-    const c=j.current.weather_code, i=c===0?'☀️':c<4?'⛅':c<50?'🌫️':c<70?'🌧️':c<80?'❄️':c<90?'🌦️':'⛈️';
-    $('#wx').textContent=`${i} ${Math.round(j.current.temperature_2m)}° ${CONFIG.place}`;
-  }catch{$('#wx').textContent=CONFIG.place}
+    const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=auto`)).json();
+    const d=j.daily, r=x=>Math.round(x), [i0,l0]=WX(j.current.weather_code), rain=d.precipitation_probability_max[0];
+    box.innerHTML=`<div class="lbl">Weather · ${esc(CONFIG.place)}</div>
+      <div class="wx-now"><div class="wx-i">${i0}</div><div><div class="wx-t">${r(j.current.temperature_2m)}°</div><div class="wx-d">${l0} · High ${r(d.temperature_2m_max[0])}° · Low ${r(d.temperature_2m_min[0])}°${rain>=20?` · Rain ${rain}%`:''}</div></div></div>
+      <div class="wx-next">${[1,2].map(i=>`<div><b>${new Date(d.time[i]+'T00:00').toLocaleDateString('en-NZ',{weekday:'long'})}</b><span>${WX(d.weather_code[i])[0]}</span>${r(d.temperature_2m_max[i])}° / ${r(d.temperature_2m_min[i])}°</div>`).join('')}</div>`;
+  }catch{box.innerHTML='<div class="lbl">Weather unavailable right now</div>'}
 }
 function chips(){
   $('#chips').innerHTML=CONFIG.family.map(f=>`<button class="chip ${S.filter===f.id?'on':''}" data-id="${f.id}" style="background:${f.color}" aria-label="Show ${esc(f.name)} only" aria-pressed="${S.filter===f.id}">${esc(f.init)}</button>`).join('');
@@ -152,7 +158,7 @@ $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.filter=
 /* ----- calendar ----- */
 function demoEvents(){
   const t=new Date();t.setSeconds(0,0);const at=(d,h,m)=>{const x=addDays(t,d);x.setHours(h,m,0,0);return x};
-  return [[0,8,15,'School drop-off','l'],[0,10,30,'Dentist appointment','c'],[0,16,0,'Swimming lesson','l'],[0,18,30,'Family dinner','all'],[1,9,0,'Team meeting','m'],[1,15,30,'Football practice','l']]
+  return [[0,8,15,'School drop-off','l'],[0,10,30,'Dentist appointment','c'],[0,16,0,'Swimming lesson','l'],[0,18,30,'Family dinner','all'],[1,9,0,'Team meeting','m'],[1,15,30,'Football practice','l'],[2,10,0,'Parent-teacher chat','c'],[3,18,0,'Swim club dinner','all']]
    .map(([d,h,m,title,member])=>({s:at(d,h,m),title,member,day:ymd(at(d,h,m))}));
 }
 function evHTML(list){
@@ -162,14 +168,18 @@ function evHTML(list){
 }
 function rhythm(){
   const ev=(S.events||[]).filter(e=>!S.filter||e.member===S.filter||e.member==='all');
-  const t=ymd(new Date()), tm=ymd(addDays(new Date(),1));
-  $('#rhythm').innerHTML=evHTML(ev.filter(e=>e.day===t))+`<div class="day2">Tomorrow</div>`+evHTML(ev.filter(e=>e.day===tm))
+  $('#rhythm').innerHTML=evHTML(ev.filter(e=>e.day===ymd(new Date())))
     +(S.demo?'<p class="note">Sample events. Connect Google to see your own calendars.</p>':'');
+  $('#upcoming').innerHTML=[1,2,3].map(i=>{
+    const d=addDays(new Date(),i), list=ev.filter(e=>e.day===ymd(d));
+    return `<div><h3>${i===1?'Tomorrow':d.toLocaleDateString('en-NZ',{weekday:'long'})}</h3><small>${d.toLocaleDateString('en-NZ',{day:'numeric',month:'short'})}</small>`
+      +(list.length?list.map(e=>{const m=fam(e.member);return `<div class="ue" style="--c:${m?m.color:'#1c2b26'}"><b>${esc(e.title)}</b><small>${e.allDay?'All day':hm(e.s)} · ${m?esc(m.name):'Everyone'}</small></div>`}).join(''):'<p class="empty">Nothing on</p>')+'</div>';
+  }).join('');
 }
 async function g(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+S.token}});if(!r.ok)throw new Error(r.status);return r}
 async function loadCalendar(){
   const cals=(await (await g('https://www.googleapis.com/calendar/v3/users/me/calendarList')).json()).items||[];
-  const t0=new Date();t0.setHours(0,0,0,0);const q=new URLSearchParams({timeMin:t0.toISOString(),timeMax:addDays(t0,2).toISOString(),singleEvents:true,orderBy:'startTime'});
+  const t0=new Date();t0.setHours(0,0,0,0);const q=new URLSearchParams({timeMin:t0.toISOString(),timeMax:addDays(t0,4).toISOString(),singleEvents:true,orderBy:'startTime'});
   const out=[];
   await Promise.all(cals.filter(c=>c.selected!==false).map(async c=>{
     const nm=(c.summaryOverride||c.summary||'').toLowerCase(), key=Object.keys(CONFIG.calendars).find(k=>k.toLowerCase()===nm), m=key?fam(CONFIG.calendars[key]):null;
