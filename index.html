@@ -114,11 +114,17 @@ const CONFIG = {
     {id:'m', name:'Mel',       init:'M',  color:'#8a4fb8'},
     {id:'c', name:'Chris',    init:'C',  color:'#1f5c52'},
     {id:'l', name:'Lochlann', init:'L',  color:'#2b6fc2'}
-  ]
-  ,calendars: {              // exact Google calendar name -> person. Any calendar not listed shows as Everyone
+  ],
+  others: [                  // shared calendars with their own colour (no filter chip)
+    {id:'ev', name:'Appointments & Events',     init:'📅', color:'#c27a1a'},
+    {id:'bd', name:'Birthdays & Anniversaries', init:'🎂', color:'#d0457e'}
+  ],
+  calendars: {               // exact Google calendar name -> id above. Calendars not listed are ignored
     'Mel':'m',
     'Chris':'c',
-    'Lochlann':'l'
+    'Lochlann':'l',
+    'Appointments & Events':'ev',
+    'Birthdays & Anniversaries':'bd'
   }
 };
 /* ----------------------------------------------- */
@@ -128,7 +134,7 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const hm=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const fam=id=>CONFIG.family.find(f=>f.id===id);
+const fam=id=>[...CONFIG.family,...CONFIG.others].find(f=>f.id===id);
 const S={meals:null,events:null,demo:true,filter:null,token:null,tc:null};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
@@ -167,7 +173,7 @@ function evHTML(list){
     return `<div class="ev" style="--c:${c}"><time>${e.allDay?'All day':hm(e.s)}</time><div><b>${esc(e.title)}</b><small>${f?esc(f.name):'Everyone'}</small></div><span class="dot">${f?esc(f.init):'ALL'}</span></div>`}).join('');
 }
 function rhythm(){
-  const ev=(S.events||[]).filter(e=>!S.filter||e.member===S.filter||e.member==='all');
+  const ev=(S.events||[]).filter(e=>!S.filter||e.member===S.filter||!CONFIG.family.some(f=>f.id===e.member));
   $('#rhythm').innerHTML=evHTML(ev.filter(e=>e.day===ymd(new Date())))
     +(S.demo?'<p class="note">Sample events. Connect Google to see your own calendars.</p>':'');
   $('#upcoming').innerHTML=[1,2,3].map(i=>{
@@ -181,8 +187,9 @@ async function loadCalendar(){
   const cals=(await (await g('https://www.googleapis.com/calendar/v3/users/me/calendarList')).json()).items||[];
   const t0=new Date();t0.setHours(0,0,0,0);const q=new URLSearchParams({timeMin:t0.toISOString(),timeMax:addDays(t0,4).toISOString(),singleEvents:true,orderBy:'startTime'});
   const out=[];
-  await Promise.all(cals.filter(c=>c.selected!==false).map(async c=>{
+  await Promise.all(cals.map(async c=>{
     const nm=(c.summaryOverride||c.summary||'').toLowerCase(), key=Object.keys(CONFIG.calendars).find(k=>k.toLowerCase()===nm), m=key?fam(CONFIG.calendars[key]):null;
+    if(!m)return;
     try{const j=await (await g(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(c.id)}/events?${q}`)).json();
       (j.items||[]).forEach(e=>{const dt=e.start.dateTime,s=dt?new Date(dt):new Date(e.start.date+'T00:00');
         out.push({s,allDay:!dt,title:e.summary||'Busy',member:m?m.id:'all',day:ymd(s)})})}catch{}
