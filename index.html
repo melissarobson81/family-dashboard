@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eeeb;--card:#f7f9f8;--ink:#17231f;--mute:#66736d;--line:#d5ddd9;--green:#1f4d43;--green2:#2c6a5c;
+--serif:'Newsreader',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{height:100%}
+body{font:16px/1.45 var(--sans);color:var(--ink);background:var(--bg);padding:24px clamp(16px,3vw,40px);min-height:100%}
+h1,h2,.clock{font-family:var(--serif);font-weight:400}
+header{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;font:500 22px var(--serif)}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--green);display:grid;place-items:center;font-size:20px}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink)}
+button.pill{cursor:pointer;font-family:inherit}
+button:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
+.chip{width:34px;height:34px;border-radius:50%;border:2px solid transparent;color:#fff;font:600 12px var(--sans);display:grid;place-items:center;cursor:pointer;opacity:.9}
+.chip.on{border-color:var(--ink);opacity:1}
+.chips{display:flex;gap:6px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1}
+.sub{color:var(--mute);margin:6px 0 22px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-bottom:20px}
+.card h2{font-size:28px;margin-bottom:12px}
+.col{display:flex;flex-direction:column}
+.ev{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ev div{border-left:3px solid var(--c);padding-left:12px}
+.ev b{font-weight:500;display:block}
+.ev small{color:var(--mute);font-size:13px}
+.dot{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:600 11px var(--sans);display:grid;place-items:center}
+.day2{margin:18px 0 4px;font:500 20px var(--serif);color:var(--mute)}
+.empty{color:var(--mute);padding:8px 0}
+.snap{background:var(--green);color:#e8f1ee;border-color:var(--green)}
+.snap h2{font-size:15px;font-family:var(--sans);font-weight:500;opacity:.75;margin-bottom:6px}
+.clock{font-size:clamp(56px,7vw,88px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.snap p{margin-top:10px;opacity:.9}
+.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.meal{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.meal.today{border:2px solid var(--green)}
+.meal img{width:100%;height:78px;object-fit:cover;display:block;background:#dfe6e2}
+.meal .ph{height:78px;background:#dfe6e2;display:grid;place-items:center;font-size:28px}
+.meal span{display:block;padding:8px 10px 0;font-size:12px;color:var(--mute)}
+.meal b{display:block;padding:0 10px 10px;font-weight:500;font-size:14px;line-height:1.25}
+.shop label{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.shop label:first-of-type{border-top:0}
+.shop input{width:20px;height:20px;accent-color:var(--green)}
+.shop input:checked+span{text-decoration:line-through;color:var(--mute)}
+.shop .list{max-height:420px;overflow:auto}
+.add{display:flex;gap:8px;margin-bottom:10px}.add input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}.add input:focus-visible{outline:3px solid var(--green2);outline-offset:1px}.add button{background:var(--green);color:#fff;border-color:var(--green)}.shop label .x{margin-left:auto;background:none;border:0;font-size:22px;line-height:1;color:var(--mute);cursor:pointer;padding:0 6px}.hd{display:flex;justify-content:space-between;align-items:baseline}
+.hd button{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+nav{position:sticky;top:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+nav .brand{padding:0 8px 16px;font-size:20px}
+nav a{padding:11px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a[aria-current]{background:var(--green);color:#fff}
+nav a:hover:not([aria-current]){background:#e6ece9}
+nav a:focus-visible,a.meal:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
+a.meal{color:inherit;text-decoration:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}nav{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}nav .brand{padding:0 12px 0 4px}}
+@media(prefers-reduced-motion:no-preference){.meal,.chip{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Main">
+  <div class="brand"><div class="logo">🏠</div>Our Home</div>
+  <a href="#" aria-current="page">Today</a>
+  <a href="https://calendar.google.com/calendar/u/0/r/month" target="_blank" rel="noopener">Calendar</a>
+  <a href="https://melissarobson81.github.io/robson-family-meal-planner/" target="_blank" rel="noopener">Meal planner</a>
+</nav>
+<main>
+<header>
+  <div class="tools">
+    <span class="pill" id="wx">…</span>
+    <button class="pill" id="rbtn">Refresh</button>
+    <button class="pill" id="gbtn">Connect Google</button>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<h1 id="hello"></h1>
+<p class="sub" id="date"></p>
+<div class="grid">
+  <div class="col">
+    <section class="card"><h2>Today’s rhythm</h2><div id="rhythm"></div></section>
+    <section class="card"><h2>Dinners this week</h2><div class="week" id="week"></div></section>
+  </div>
+  <div class="col">
+    <section class="card snap"><h2>Family snapshot</h2><div class="clock" id="clock"></div><p id="tonight"></p></section>
+    <section class="card shop"><div class="hd"><h2>Shopping list</h2><button id="clear">Clear ticked</button></div><form id="add" class="add"><input id="item" placeholder="Add something…" aria-label="Add an item" autocomplete="off"><button class="pill">Add</button></form><div class="list" id="shop"></div><p class="note">A scratch list for the week. Add it to Bring when you’re ready to shop.</p></section>
+  </div>
+</div>
+</main>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+/* ---------- SETTINGS: edit this block ---------- */
+const CONFIG = {
+  place: 'Paraparaumu', lat: -40.9, lon: 175.0,
+  googleClientId: '',        // paste your Google OAuth client ID to turn on Calendar + Drive
+  driveFileName: '',         // name of your planner's file on Drive. Leave blank to use meal-data.json in this repo
+  family: [                  // name should appear in that person's Google calendar name
+    {id:'m', name:'Mel',       init:'M',  color:'#8a4fb8'},
+    {id:'c', name:'Chris',    init:'C',  color:'#1f5c52'},
+    {id:'l', name:'Lochlann', init:'L',  color:'#2b6fc2'}
+  ]
+  ,calendars: {              // exact Google calendar name -> person. Any calendar not listed shows as Everyone
+    'Mel':'m',
+    'Chris':'c',
+    'Lochlann':'l'
+  }
+};
+/* ----------------------------------------------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const hm=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fam=id=>CONFIG.family.find(f=>f.id===id);
+const S={meals:null,events:null,demo:true,filter:null,token:null,tc:null};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* ----- header, clock, weather ----- */
+function tick(){
+  const n=new Date(), h=n.getHours();
+  $('#clock').textContent=hm(n);
+  $('#hello').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}`;
+  $('#date').textContent=n.toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'})+'. Here is everything your household needs today.';
+}
+async function weather(){
+  try{
+    const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}&current=temperature_2m,weather_code&timezone=auto`)).json();
+    const c=j.current.weather_code, i=c===0?'☀️':c<4?'⛅':c<50?'🌫️':c<70?'🌧️':c<80?'❄️':c<90?'🌦️':'⛈️';
+    $('#wx').textContent=`${i} ${Math.round(j.current.temperature_2m)}° ${CONFIG.place}`;
+  }catch{$('#wx').textContent=CONFIG.place}
+}
+function chips(){
+  $('#chips').innerHTML=CONFIG.family.map(f=>`<button class="chip ${S.filter===f.id?'on':''}" data-id="${f.id}" style="background:${f.color}" aria-label="Show ${esc(f.name)} only" aria-pressed="${S.filter===f.id}">${esc(f.init)}</button>`).join('');
+}
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.filter=S.filter===b.dataset.id?null:b.dataset.id;chips();rhythm()};
+
+/* ----- calendar ----- */
+function demoEvents(){
+  const t=new Date();t.setSeconds(0,0);const at=(d,h,m)=>{const x=addDays(t,d);x.setHours(h,m,0,0);return x};
+  return [[0,8,15,'School drop-off','l'],[0,10,30,'Dentist appointment','c'],[0,16,0,'Swimming lesson','l'],[0,18,30,'Family dinner','all'],[1,9,0,'Team meeting','m'],[1,15,30,'Football practice','l']]
+   .map(([d,h,m,title,member])=>({s:at(d,h,m),title,member,day:ymd(at(d,h,m))}));
+}
+function evHTML(list){
+  if(!list.length) return '<p class="empty">Nothing planned.</p>';
+  return list.map(e=>{const f=fam(e.member), c=f?f.color:'#1c2b26';
+    return `<div class="ev" style="--c:${c}"><time>${e.allDay?'All day':hm(e.s)}</time><div><b>${esc(e.title)}</b><small>${f?esc(f.name):'Everyone'}</small></div><span class="dot">${f?esc(f.init):'ALL'}</span></div>`}).join('');
+}
+function rhythm(){
+  const ev=(S.events||[]).filter(e=>!S.filter||e.member===S.filter||e.member==='all');
+  const t=ymd(new Date()), tm=ymd(addDays(new Date(),1));
+  $('#rhythm').innerHTML=evHTML(ev.filter(e=>e.day===t))+`<div class="day2">Tomorrow</div>`+evHTML(ev.filter(e=>e.day===tm))
+    +(S.demo?'<p class="note">Sample events. Connect Google to see your own calendars.</p>':'');
+}
+async function g(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+S.token}});if(!r.ok)throw new Error(r.status);return r}
+async function loadCalendar(){
+  const cals=(await (await g('https://www.googleapis.com/calendar/v3/users/me/calendarList')).json()).items||[];
+  const t0=new Date();t0.setHours(0,0,0,0);const q=new URLSearchParams({timeMin:t0.toISOString(),timeMax:addDays(t0,2).toISOString(),singleEvents:true,orderBy:'startTime'});
+  const out=[];
+  await Promise.all(cals.filter(c=>c.selected!==false).map(async c=>{
+    const nm=(c.summaryOverride||c.summary||'').toLowerCase(), key=Object.keys(CONFIG.calendars).find(k=>k.toLowerCase()===nm), m=key?fam(CONFIG.calendars[key]):null;
+    try{const j=await (await g(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(c.id)}/events?${q}`)).json();
+      (j.items||[]).forEach(e=>{const dt=e.start.dateTime,s=dt?new Date(dt):new Date(e.start.date+'T00:00');
+        out.push({s,allDay:!dt,title:e.summary||'Busy',member:m?m.id:'all',day:ymd(s)})})}catch{}
+  }));
+  S.events=out.sort((a,b)=>a.s-b.s);S.demo=false;
+}
+
+/* ----- meals + shopping ----- */
+async function loadMeals(){
+  try{
+    if(S.token&&CONFIG.driveFileName){
+      const l=await (await g('https://www.googleapis.com/drive/v3/files?'+new URLSearchParams({q:`name='${CONFIG.driveFileName}' and trashed=false`,orderBy:'modifiedTime desc',fields:'files(id)'}))).json();
+      if(l.files&&l.files[0]){S.meals=await (await g(`https://www.googleapis.com/drive/v3/files/${l.files[0].id}?alt=media`)).json();return}
+    }
+    S.meals=await (await fetch('meal-data.json',{cache:'no-cache'})).json();
+  }catch{}
+}
+function meals(){
+  const w=$('#week'); if(!S.meals){w.innerHTML='<p class="empty">Meal data not found. Add meal-data.json next to this page.</p>';$('#tonight').textContent='';return}
+  const p=S.meals.plan||{}, today=new Date(), days=[...Array(7)].map((_,i)=>addDays(today,i));
+  w.innerHTML=days.map((d,i)=>{const m=p[ymd(d)+'__Dinner'];
+    const u=m&&m.url?esc(m.url):'';return `<${u?'a href="'+u+'"':'div'} class="meal ${i?'':'today'}">${m&&m.img?`<img src="${esc(m.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ph">🍽️</div>'}<span>${i?d.toLocaleDateString('en-NZ',{weekday:'short',day:'numeric'}):'Tonight'}</span><b>${m?esc(m.name):'Not planned'}</b></${u?'a':'div'}>`}).join('');
+  const tn=p[ymd(today)+'__Dinner'];
+  $('#tonight').textContent=tn?`Dinner tonight: ${tn.name}`:'No dinner planned yet.';
+}
+/* ----- shopping whiteboard (saved on this device) ----- */
+S.L=store.get('shop')||[];
+const save=()=>{store.set('shop',S.L);shop()};
+function shop(){
+  $('#shop').innerHTML=S.L.length?S.L.map((x,i)=>`<label><input type="checkbox" data-i="${i}" ${x.d?'checked':''}><span>${esc(x.t)}</span><button type="button" class="x" data-x="${i}" aria-label="Remove ${esc(x.t)}">×</button></label>`).join(''):'<p class="empty">Nothing on the list yet.</p>';
+}
+$('#shop').onchange=e=>{if(e.target.dataset.i!=null){S.L[+e.target.dataset.i].d=e.target.checked;save()}};
+$('#shop').onclick=e=>{const b=e.target.closest('.x');if(b){S.L.splice(+b.dataset.x,1);save()}};
+$('#add').onsubmit=e=>{e.preventDefault();const i=$('#item'),v=i.value.trim();if(v){S.L.push({t:v,d:false});save()}i.value='';i.focus()};
+$('#clear').onclick=()=>{S.L=S.L.filter(x=>!x.d);save()};
+
+/* ----- Google sign-in ----- */
+async function refresh(){
+  await loadMeals();
+  if(S.token){try{await loadCalendar()}catch(e){if(String(e).includes('401')){S.token=null;$('#gbtn').textContent='Reconnect Google'}}}
+  meals();rhythm();
+}
+$('#gbtn').onclick=()=>{
+  if(!CONFIG.googleClientId){alert('Add your Google client ID in the CONFIG block at the top of the file to connect.');return}
+  S.tc=S.tc||google.accounts.oauth2.initTokenClient({client_id:CONFIG.googleClientId,
+    scope:'https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.readonly',
+    callback:r=>{if(r.access_token){S.token=r.access_token;$('#gbtn').textContent='Google connected';refresh()}}});
+  S.tc.requestAccessToken();
+};
+
+$('#rbtn').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Refreshing…';await refresh();weather();b.disabled=false;b.textContent='Refresh'};
+tick();setInterval(tick,1000);shop();
+chips();weather();setInterval(weather,15*60e3);
+S.events=demoEvents();refresh();
+setInterval(refresh,10*60e3);
+</script>
+</body>
+</html>
