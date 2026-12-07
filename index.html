@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#15161a">
+<meta name="theme-color" content="#2b2d36">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Our Home</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#15161a;--card:#1e2025;--ink:#efecf4;--mute:#a09db0;--line:#2d2f37;--green:#efecf4;--green2:#a99fd6;
+:root{color-scheme:dark;--bg:#2b2d36;--card:#1c1d22;--ink:#efecf4;--mute:#a09db0;--line:#363842;--green:#efecf4;--green2:#a99fd6;
 --serif:'Newsreader',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{height:100%}
@@ -39,7 +39,7 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.1}
 .ev small{color:var(--mute);font-size:13px}
 .dot{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:600 11px var(--sans);display:grid;place-items:center}
 .up{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.up h3{font:500 20px var(--serif);margin-bottom:2px}.up h3+small{display:block;color:var(--mute);font-size:13px;margin-bottom:10px}.ue{border-left:3px solid var(--c);padding:2px 0 2px 10px;margin-bottom:10px}.ue b{display:block;font-weight:500;font-size:15px;line-height:1.3}.ue small{color:var(--mute);font-size:12.5px}@media(max-width:600px){.up{grid-template-columns:1fr}}
-.wx{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)}.wx .lbl{font-size:14px;opacity:.75;margin-bottom:10px}.wx-now{display:flex;align-items:center;gap:16px}.wx-i{font-size:clamp(48px,5vw,68px);line-height:1}.wx-t{font:400 clamp(38px,4.5vw,56px)/1 var(--serif);color:#fff}.wx-d{opacity:.9;font-size:15px;margin-top:4px}.wx-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.wx-next div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;font-size:14px}.wx-next b{display:block;font-weight:500;opacity:.8;margin-bottom:2px}.wx-next span{font-size:22px;margin-right:6px;vertical-align:middle}
+.wx{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)}.wx .lbl{font-size:14px;opacity:.75;margin-bottom:10px}.wx-now{display:flex;align-items:center;gap:16px}.wx-i{font-size:clamp(48px,5vw,68px);line-height:1}.wx-t{font:400 clamp(38px,4.5vw,56px)/1 var(--serif);color:#fff}.wx-d{opacity:.9;font-size:15px;margin-top:4px}.wx-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.wx-next div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;font-size:13.5px;white-space:nowrap}.wx-next b{display:block;font-weight:500;opacity:.8;margin-bottom:2px}.wx-next span{display:block;font-size:24px;line-height:1.3;margin:3px 0 4px}
 .day2{margin:18px 0 4px;font:500 20px var(--serif);color:var(--mute)}
 .empty{color:var(--mute);padding:8px 0}
 .snap{background:var(--green);color:#e8f1ee;border-color:var(--green)}
@@ -72,9 +72,9 @@ a.meal{color:inherit;text-decoration:none}
 @media(max-width:900px){.shell{grid-template-columns:1fr}nav{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}nav .brand{padding:0 12px 0 4px}}
 @media(prefers-reduced-motion:no-preference){.meal,.chip{transition:border-color .2s}}
 .shop input{accent-color:var(--ink)}
-.logo{background:#2a2c34}
-nav a:hover:not([aria-current]){background:#2a2c34}
-nav a[aria-current]{background:#2a2c34;color:var(--ink)}
+.logo{background:#2b2d36}
+nav a:hover:not([aria-current]){background:#2b2d36}
+nav a[aria-current]{background:#2b2d36;color:var(--ink)}
 .pill{background:var(--card);color:var(--ink);border-color:var(--line)}
 .card,nav{background:var(--card);border-color:var(--line)}
 .snap{background:var(--card);color:var(--ink);border-color:var(--line)}
@@ -90,6 +90,14 @@ nav a[aria-current]{background:#2a2c34;color:var(--ink)}
 .meal.today{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 .meal.today span{color:var(--ink)}
 .chip{opacity:1}
+.ev.ad{background:var(--c);border-radius:14px;padding:12px 14px;margin:6px 0;border-top:0;color:#15161a}
+.ev.ad+.ev{border-top:0}
+.ev.ad div{border-left:0;padding-left:0}
+.ev.ad time,.ev.ad small{color:rgba(21,22,26,.75)}
+.ev.ad .dot{background:rgba(21,22,26,.2);color:#15161a}
+.ue.ad{background:var(--c);border-left:0;border-radius:10px;padding:8px 10px;color:#15161a}
+.ue.ad small{color:rgba(21,22,26,.75)}
+
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;padding:14px 8px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
 </style>
@@ -173,11 +181,11 @@ const WX=c=>c===0?['☀️','Clear']:c===1?['🌤️','Mostly clear']:c===2?['�
 async function weather(){
   const box=$('#wxbox');
   try{
-    const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=auto`)).json();
+    const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=4&timezone=auto`)).json();
     const d=j.daily, r=x=>Math.round(x), [i0,l0]=WX(j.current.weather_code), rain=d.precipitation_probability_max[0];
     box.innerHTML=`<div class="lbl">Weather · ${esc(CONFIG.place)}</div>
       <div class="wx-now"><div class="wx-i">${i0}</div><div><div class="wx-t">${r(j.current.temperature_2m)}°</div><div class="wx-d">${l0} · High ${r(d.temperature_2m_max[0])}° · Low ${r(d.temperature_2m_min[0])}°${rain>=20?` · Rain ${rain}%`:''}</div></div></div>
-      <div class="wx-next">${[1,2].map(i=>`<div><b>${new Date(d.time[i]+'T00:00').toLocaleDateString('en-NZ',{weekday:'long'})}</b><span>${WX(d.weather_code[i])[0]}</span>${r(d.temperature_2m_max[i])}° / ${r(d.temperature_2m_min[i])}°</div>`).join('')}</div>`;
+      <div class="wx-next">${[1,2,3].map(i=>`<div><b>${i===1?'Tomorrow':new Date(d.time[i]+'T00:00').toLocaleDateString('en-NZ',{weekday:'long'})}</b><span>${WX(d.weather_code[i])[0]}</span>${r(d.temperature_2m_max[i])}° / ${r(d.temperature_2m_min[i])}°</div>`).join('')}</div>`;
   }catch{box.innerHTML='<div class="lbl">Weather unavailable right now</div>'}
 }
 function legend(){$('#legend').innerHTML=[...CONFIG.family,...CONFIG.others].map(f=>`<span><i style="background:${f.color}"></i>${esc(f.label||f.name)}</span>`).join('')}
@@ -195,7 +203,7 @@ function demoEvents(){
 function evHTML(list){
   if(!list.length) return '<p class="empty">Nothing planned.</p>';
   return list.map(e=>{const f=fam(e.member), c=f?f.color:'#8d8a9c';
-    return `<div class="ev" style="--c:${c}"><time>${e.allDay?'All day':hm(e.s)}</time><div><b>${esc(e.title)}</b><small>${f?esc(f.name):'Everyone'}</small></div><span class="dot">${f?esc(f.init):'ALL'}</span></div>`}).join('');
+    return `<div class="ev${e.allDay?' ad':''}" style="--c:${c}"><time>${e.allDay?'All day':hm(e.s)}</time><div><b>${esc(e.title)}</b><small>${f?esc(f.name):'Everyone'}</small></div><span class="dot">${f?esc(f.init):'ALL'}</span></div>`}).join('');
 }
 function rhythm(){
   const ev=(S.events||[]).filter(e=>!S.filter||e.member===S.filter||!CONFIG.family.some(f=>f.id===e.member));
@@ -204,7 +212,7 @@ function rhythm(){
   $('#upcoming').innerHTML=[1,2,3].map(i=>{
     const d=addDays(new Date(),i), list=ev.filter(e=>e.day===ymd(d));
     return `<div><h3>${i===1?'Tomorrow':d.toLocaleDateString('en-NZ',{weekday:'long'})}</h3><small>${d.toLocaleDateString('en-NZ',{day:'numeric',month:'short'})}</small>`
-      +(list.length?list.map(e=>{const m=fam(e.member);return `<div class="ue" style="--c:${m?m.color:'#8d8a9c'}"><b>${esc(e.title)}</b><small>${e.allDay?'All day':hm(e.s)} · ${m?esc(m.name):'Everyone'}</small></div>`}).join(''):'<p class="empty">Nothing on</p>')+'</div>';
+      +(list.length?list.map(e=>{const m=fam(e.member);return `<div class="ue${e.allDay?' ad':''}" style="--c:${m?m.color:'#8d8a9c'}"><b>${esc(e.title)}</b><small>${e.allDay?'All day':hm(e.s)} · ${m?esc(m.name):'Everyone'}</small></div>`}).join(''):'<p class="empty">Nothing on</p>')+'</div>';
   }).join('');
 }
 async function g(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+S.token}});if(!r.ok)throw new Error(r.status);return r}
