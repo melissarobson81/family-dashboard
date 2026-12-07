@@ -44,7 +44,7 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.1}
 .snap p{margin-top:10px;opacity:.9}
 .week{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
 .meal{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.meal.today{border:2px solid var(--green)}
+.meal.today{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}.meal.today span{color:var(--green);font-weight:600}.meal.past{opacity:.55}
 .meal img{width:100%;height:78px;object-fit:cover;display:block;background:#dfe6e2}
 .meal .ph{height:78px;background:#dfe6e2;display:grid;place-items:center;font-size:28px}
 .meal span{display:block;padding:8px 10px 0;font-size:12px;color:var(--mute)}
@@ -192,9 +192,9 @@ async function loadMeals(){
 }
 function meals(){
   const w=$('#week'); if(!S.meals){w.innerHTML='<p class="empty">Meal data not found. Add meal-data.json next to this page.</p>';$('#tonight').textContent='';return}
-  const p=S.meals.plan||{}, today=new Date(), days=[...Array(7)].map((_,i)=>addDays(today,i));
+  const p=S.meals.plan||{}, today=new Date(), sat=addDays(today,-((today.getDay()+1)%7)), days=[...Array(7)].map((_,i)=>addDays(sat,i)), t0=ymd(today);
   w.innerHTML=days.map((d,i)=>{const m=p[ymd(d)+'__Dinner'];
-    const u=m&&m.url?esc(m.url):'';return `<${u?'a href="'+u+'"':'div'} class="meal ${i?'':'today'}">${m&&m.img?`<img src="${esc(m.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ph">🍽️</div>'}<span>${i?d.toLocaleDateString('en-NZ',{weekday:'short',day:'numeric'}):'Tonight'}</span><b>${m?esc(m.name):'Not planned'}</b></${u?'a':'div'}>`}).join('');
+    const u=m&&m.url?esc(m.url):'';return `<${u?'a href="'+u+'"':'div'} class="meal ${ymd(d)===t0?'today':ymd(d)<t0?'past':''}">${m&&m.img?`<img src="${esc(m.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="ph">🍽️</div>'}<span>${ymd(d)===t0?'Tonight':d.toLocaleDateString('en-NZ',{weekday:'short',day:'numeric'})}</span><b>${m?esc(m.name):'Not planned'}</b></${u?'a':'div'}>`}).join('');
   const tn=p[ymd(today)+'__Dinner'];
   $('#tonight').textContent=tn?`Dinner tonight: ${tn.name}`:'No dinner planned yet.';
 }
