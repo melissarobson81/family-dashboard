@@ -76,6 +76,31 @@ h1{font:400 24px var(--display);margin-right:16px}
 .m img,.m .ph{flex:1;min-height:30px;width:100%;object-fit:cover}.m .ph{display:grid;place-items:center;font-size:clamp(24px,4.6vh,42px);background:#2c2e36}
 .m b{display:block;padding:6px 10px 8px;font-weight:500;font-size:13px;line-height:1.25;height:2.9em;overflow:hidden}
 .m.past{opacity:.55}.m.today{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#rhythm{flex:1}
+.tk{flex:none;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;max-height:38%;overflow:auto}
+.tk h3{font:400 17px var(--display);margin-bottom:2px}
+.tk label{display:flex;gap:12px;align-items:center;padding:6px 0;font-size:15px;cursor:pointer}
+.tk input{width:20px;height:20px;accent-color:#efecf4}
+.tk input:checked+span{text-decoration:line-through;color:var(--mute)}
+.tk small{margin-left:auto;color:#E8B04A;font-size:12px}
+.calwx{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.wxt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.wxt span{font-size:26px}.wxt b{font-weight:500}.wxt small{display:block;color:var(--mute);font-size:12px}
+.pg{flex:1;min-height:0;display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));grid-template-rows:auto 1fr;gap:6px 8px}
+.pg .ph{text-align:center;font:500 14px var(--sans);color:var(--mute);padding:4px 0}.pg .ph.today{color:#15161a;background:#efecf4;border-radius:999px}
+.ax{position:relative}.ax span{position:absolute;right:2px;transform:translateY(-50%);font-size:11px;color:var(--mute)}
+.pcol{position:relative;background-color:var(--card);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 6.25%;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pcol.today{border-color:#efecf4}
+.pc{position:absolute;left:4px;right:4px;background:var(--c);color:#15161a;border-radius:8px;padding:1px 7px;overflow:hidden;font-size:12px;line-height:1.25;display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline}
+.pc b{font-weight:600}.pc small{font-size:11px;opacity:.8}
+.nowl{position:absolute;left:0;right:0;height:2px;background:#E8B04A;z-index:2}
+[style*="#0b0b0d"].pc{color:#efecf4;box-shadow:inset 0 0 0 1px #6b6878}
+.ev[style*="#0b0b0d"] div,.ue[style*="#0b0b0d"]{border-left-color:#8a8696}
+.ev[style*="#0b0b0d"] .dot{box-shadow:inset 0 0 0 1px #6b6878}
+.ev.ad[style*="#0b0b0d"],.ue.ad[style*="#0b0b0d"]{color:#efecf4;box-shadow:inset 0 0 0 1px #6b6878}
+.ev.ad[style*="#0b0b0d"] small,.ev.ad[style*="#0b0b0d"] time,.ue.ad[style*="#0b0b0d"] small{color:#a09db0}
+.ev.ad[style*="#0b0b0d"] .dot{background:#2b2d36;color:#efecf4}
+.bn[style*="#0b0b0d"]{border-left-color:#8a8696;background:#111215!important}
 #ss{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;background:#000}
 .sl{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity 1.6s}.sl.on{opacity:1}
 .sl .b{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center}
@@ -87,7 +112,7 @@ h1{font:400 24px var(--display);margin-right:16px}
 </head>
 <body>
 <div class="top"><h1 id="hello"></h1>
-  <div class="nav"><button data-v="home" class="on">Home</button><button data-v="cal">Calendar</button><button data-v="meals">Meal planner</button></div>
+  <div class="nav"><button data-v="home" class="on">Home</button><button data-v="cal">Calendar</button><button data-v="meals">Meal planner</button><button data-v="pac">Pac Timetable</button></div>
   <div class="sp"></div>
   <span class="gnote" id="gnote" hidden></span>
   <button class="pill" id="rbtn">Refresh</button>
@@ -97,7 +122,7 @@ h1{font:400 24px var(--display);margin-right:16px}
 </div>
 <div class="main">
 <div class="cols" id="v-home">
-  <section class="card"><div class="hd"><h2>Today</h2><span class="wk" id="wk"></span></div><div id="rhythm"></div></section>
+  <section class="card"><div class="hd"><h2>Today</h2><span class="wk" id="wk"></span></div><div id="rhythm"></div><div class="tk" id="tasks" hidden></div></section>
   <div class="col">
     <div class="row2"><section class="card" style="flex:1.15"><div class="clock" id="clock"></div><div class="dt" id="dt"></div></section><section class="card" id="wxbox"></section></div>
     <section class="card" id="dinner"></section>
@@ -107,9 +132,10 @@ h1{font:400 24px var(--display);margin-right:16px}
   </div>
 </div>
 <div class="view" id="v-cal" hidden><div><div class="ttl">Upcoming</div><div class="sub">The next five days</div></div>
-  <div class="bars" id="calbars"></div><div class="days" id="caldays"></div></div>
+  <div class="bars" id="calbars"></div><div class="days" id="caldays"></div><div class="calwx" id="calwx"></div></div>
 <div class="view" id="v-meals" hidden><div><div class="ttl">Meal planner</div><div class="sub" id="mealsub"></div></div>
   <div class="mp" id="mealgrid"></div></div>
+<div class="view" id="v-pac" hidden><div><div class="ttl">Pac Timetable</div><div class="sub">Weekly classes · today highlighted</div></div><div class="pg" id="pacgrid"></div></div>
 </div>
 
 <div id="ss" hidden><div class="sl" id="sa"></div><div class="sl" id="sb"></div><div class="scrim"></div><div class="sclk"><div class="t" id="sct"></div><div class="d" id="scd"></div></div></div>
@@ -127,17 +153,34 @@ const CONFIG = {
   ],
   others: [                  // shared calendars with their own colour (no filter chip)
     {id:'ev', name:'Appointments & Events',     init:'📅', label:'Events', color:'#DB9C86'},
-    {id:'bd', name:'Birthdays & Anniversaries', init:'🎂', label:'Birthdays', color:'#C4819B'}
+    {id:'bd', name:'Birthdays & Anniversaries', init:'🎂', label:'Birthdays', color:'#C4819B'},
+    {id:'mo', name:'Money', init:'💰', label:'Money', color:'#D5B672'},
+    {id:'pc', name:'PAC', init:'🏋️', label:'PAC', color:'#0b0b0d'}
   ],
   calendars: {               // exact Google calendar name -> id above. Calendars not listed are ignored
     'Mel':'m',
     'Chris':'c',
     'Lochlann':'l',
     'Appointments & Events':'ev',
-    'Birthdays & Anniversaries':'bd'
+    'Birthdays & Anniversaries':'bd',
+    'Money':'mo',
+    'PAC':'pc'
   },
-  screensaver: {folder:'Dashboard photos', idleMinutes:5, slideSeconds:30},
-  homeAfterMinutes: 2
+  screensaver: {folder:'Dashboard photos', idleMinutes:4, slideSeconds:30},
+  homeAfterMinutes: 2,
+  tasksList: 'Family',
+  pac: {                     // gym timetable: edit times here
+    colors: {PAC:'#79A3A4', Engine:'#819FCF', Fortify:'#968CC1', Weightlifting:'#DB9C86', 'Team Saturday':'#C4819B'},
+    days: {
+      Mon:[['PAC','05:15','06:15'],['Engine','06:15','07:00'],['PAC','09:30','10:30'],['PAC','12:00','13:00'],['PAC','16:30','17:30'],['PAC','17:30','18:30'],['PAC','18:30','19:30']],
+      Tue:[['PAC','05:15','06:15'],['PAC','06:15','07:00'],['PAC','12:00','13:00'],['PAC','17:30','18:30'],['PAC','18:30','19:30'],['PAC','19:30','20:30']],
+      Wed:[['PAC','05:15','06:15'],['Engine','06:15','07:00'],['PAC','09:30','10:30'],['PAC','12:00','13:00'],['PAC','16:30','17:30'],['PAC','17:30','18:30'],['Fortify','18:30','19:30']],
+      Thu:[['PAC','05:15','06:15'],['PAC','06:15','07:00'],['PAC','12:00','13:00'],['PAC','17:30','18:30'],['Weightlifting','18:30','19:30']],
+      Fri:[['PAC','05:15','06:15'],['PAC','06:15','07:00'],['PAC','09:30','10:30'],['PAC','12:00','13:00'],['PAC','16:30','17:30'],['PAC','17:30','18:30']],
+      Sat:[['Team Saturday','07:30','08:30'],['Team Saturday','08:30','09:30'],['Weightlifting','09:30','10:30']],
+      Sun:[['Engine (HYROX)','08:30','09:30'],['Fortify','09:30','10:30']]
+    }
+  }
 };
 /* ----------------------------------------------- */
 const $=s=>document.querySelector(s);
@@ -163,17 +206,18 @@ const WX=c=>c===0?['☀️','Clear']:c===1?['🌤️','Mostly clear']:c===2?['�
 async function weather(){
   const box=$('#wxbox');
   try{
-    const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=auto`)).json();
-    const d=j.daily,r=x=>Math.round(x),[i0,l0]=WX(j.current.weather_code),rain=d.precipitation_probability_max[0];
+    const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=6&timezone=auto`)).json();
+    const d=j.daily,r=x=>Math.round(x),[i0,l0]=WX(j.current.weather_code),rain=d.precipitation_probability_max[0];S.fc=d;calwx();
     box.innerHTML=`<div class="lbl">Weather · ${esc(CONFIG.place)}</div><div class="wnow"><div class="wi">${i0}</div><div><div class="wt">${r(j.current.temperature_2m)}°</div><div class="wd">${l0} · High ${r(d.temperature_2m_max[0])}° · Low ${r(d.temperature_2m_min[0])}°${rain>=20?` · Rain ${rain}%`:''}</div></div></div>`;
   }catch{box.innerHTML='<div class="lbl">Weather unavailable right now</div>'}
 }
+function calwx(){const d=S.fc,el=$('#calwx');if(!d)return;el.innerHTML=[1,2,3,4,5].map(i=>`<div class="wxt"><span>${WX(d.weather_code[i])[0]}</span><div><b>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°</b><small>Rain ${d.precipitation_probability_max[i]}%</small></div></div>`).join('')}
 function chips(){
   $('#chips').innerHTML=CONFIG.family.map(f=>`<button class="chip ${S.filter===f.id?'on':''}" data-id="${f.id}" style="background:${f.color}" aria-label="Show ${esc(f.name)} only" aria-pressed="${S.filter===f.id}">${esc(f.init)}</button>`).join('');
 }
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.filter=S.filter===b.dataset.id?null:b.dataset.id;chips();rhythm()};
 function go(v){
-  ['home','cal','meals'].forEach(n=>{$('#v-'+n).hidden=n!==v});
+  ['home','cal','meals','pac'].forEach(n=>{$('#v-'+n).hidden=n!==v});
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
 }
 $('.nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
@@ -221,6 +265,43 @@ async function loadCalendar(){
   S.events=out.sort((a,b)=>a.s-b.s);
 }
 
+/* ----- tasks ----- */
+async function loadTasks(){
+  S.tasksErr='';
+  try{
+    const L=(await (await g('https://tasks.googleapis.com/tasks/v1/users/@me/lists?maxResults=100')).json()).items||[];
+    const f=L.find(x=>(x.title||'').toLowerCase()===CONFIG.tasksList.toLowerCase());
+    if(!f){S.tasks=[];S.tl=null;return}
+    S.tl=f.id;const t0=new Date();t0.setHours(0,0,0,0);const b=`https://tasks.googleapis.com/tasks/v1/lists/${f.id}/tasks?maxResults=100&`;
+    const [o,c]=await Promise.all([g(b+'showCompleted=false').then(r=>r.json()),g(b+new URLSearchParams({showCompleted:'true',showHidden:'true',completedMin:t0.toISOString()})).then(r=>r.json())]);
+    const m=new Map();[...(o.items||[]),...(c.items||[])].forEach(t=>{if(t.title&&t.title.trim())m.set(t.id,t)});S.tasks=[...m.values()];
+  }catch(e){if(String(e).includes('403'))S.tasksErr='403';else throw e}
+}
+function tasks(){
+  const el=$('#tasks');el.hidden=!S.token;if(!S.token)return;
+  if(S.tasksErr){el.innerHTML='<h3>Tasks</h3><p class="empty">Reconnect Google to allow Tasks.</p>';return}
+  const T=ymd(new Date()),all=S.tasks||[],dd=t=>t.due?t.due.slice(0,10):'9';
+  const open=all.filter(t=>t.status!=='completed'&&(!t.due||dd(t)<=T)).sort((a,b)=>dd(a)<dd(b)?-1:1);
+  const done=all.filter(t=>t.status==='completed'&&t.completed&&ymd(new Date(t.completed))===T);
+  const row=t=>`<label><input type="checkbox" data-id="${t.id}" ${t.status==='completed'?'checked':''}><span>${esc(t.title)}</span>${t.status!=='completed'&&t.due&&dd(t)<T?'<small>Overdue</small>':''}</label>`;
+  el.innerHTML='<h3>Tasks</h3>'+([...open,...done].map(row).join('')||'<p class="empty">Nothing to do.</p>');
+}
+$('#tasks').onchange=async e=>{
+  const id=e.target.dataset.id;if(!id)return;const t=S.tasks.find(x=>x.id===id),done=e.target.checked;
+  try{const r=await fetch(`https://tasks.googleapis.com/tasks/v1/lists/${S.tl}/tasks/${id}`,{method:'PATCH',headers:{Authorization:'Bearer '+S.token,'Content-Type':'application/json'},body:JSON.stringify(done?{status:'completed'}:{status:'needsAction',completed:null})});
+    if(!r.ok)throw 0;t.status=done?'completed':'needsAction';t.completed=done?new Date().toISOString():null}catch{e.target.checked=!done}
+  tasks();
+};
+/* ----- pac timetable ----- */
+function pac(){
+  const P=CONFIG.pac,keys=Object.keys(P.colors),H0=5,H1=21,span=(H1-H0)*60,now=new Date(),dow=(now.getDay()+6)%7,nm=now.getHours()*60+now.getMinutes();
+  const mins=s=>{const [a,b]=s.split(':');return +a*60+ +b},pct=m=>((m-H0*60)/span*100).toFixed(2),tm=s=>s.replace(/^0/,''),dn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  $('#pacgrid').innerHTML='<div></div>'+dn.map((d,i)=>`<div class="ph${i===dow?' today':''}">${d}</div>`).join('')
+    +`<div class="ax">${[...Array(H1-H0+1)].map((_,i)=>{const r=H0+i;return `<span style="top:${pct(r*60)}%">${r%12||12}${r<12?'am':'pm'}</span>`}).join('')}</div>`
+    +dn.map((d,i)=>`<div class="pcol${i===dow?' today':''}">`+(P.days[d]||[]).map(([l,s,e])=>{const c=P.colors[keys.find(k=>l.startsWith(k))]||'#8d8a9c';
+      return `<div class="pc" style="top:${pct(mins(s))}%;height:calc(${(mins(e)-mins(s))/span*100}% - 2px);--c:${c}"><b>${esc(l)}</b><small>${tm(s)}–${tm(e)}</small></div>`}).join('')
+      +(i===dow&&nm>=H0*60&&nm<=H1*60?`<div class="nowl" style="top:${pct(nm)}%"></div>`:'')+'</div>').join('');
+}
 /* ----- meals ----- */
 async function loadMeals(){
   try{
@@ -266,12 +347,13 @@ function setConn(on){
 async function refresh(){
   await loadMeals();
   if(S.token){try{await loadCalendar()}catch(e){if(String(e).includes('401'))setConn(false)}}
-  meals();rhythm();
+  if(S.token){try{await loadTasks()}catch(e){if(String(e).includes('401'))setConn(false)}}
+  meals();rhythm();tasks();
 }
 function connect(){
   if(!CONFIG.googleClientId){alert('Add your Google client ID in the CONFIG block at the top of the file to connect.');return}
   S.tc=S.tc||google.accounts.oauth2.initTokenClient({client_id:CONFIG.googleClientId,
-    scope:'https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.readonly',
+    scope:'https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/tasks',
     callback:r=>{if(r.access_token){S.token=r.access_token;S.exp=Date.now()+(r.expires_in||3600)*1000;S.was=true;setConn(true);refresh();syncPhotos()}}});
   S.tc.requestAccessToken();
 }
@@ -323,7 +405,7 @@ let wl;const lock=async()=>{try{wl=await navigator.wakeLock.request('screen')}ca
 lock();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lock()});
 
 tick();setInterval(tick,1000);shop();
-chips();weather();setInterval(weather,15*60e3);
+chips();weather();pac();setInterval(pac,60000);tasks();setInterval(weather,15*60e3);
 setConn(false);S.events=[];refresh();setInterval(refresh,10*60e3);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 loadCached();idle();
