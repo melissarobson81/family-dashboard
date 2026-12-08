@@ -29,7 +29,7 @@ h1{font:400 24px var(--display);margin-right:16px}
 .chip{width:30px;height:30px;border-radius:50%;border:2px solid transparent;color:#fff;font:600 11px var(--sans);cursor:pointer}
 .chip.on{border-color:var(--ink)}
 .main{flex:1;min-height:0;display:flex;flex-direction:column}
-.cols{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
 .col,.view{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;min-height:0}
 .card h2,.ttl{font:400 22px var(--display);margin-bottom:8px}
@@ -42,12 +42,16 @@ h1{font:400 24px var(--display);margin-right:16px}
 .dot{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:600 10px var(--sans);display:grid;place-items:center}
 .ev.ad{background:var(--c);border-radius:12px;padding:10px 14px;margin:4px 0;border-top:0;color:#15161a}.ev.ad+.ev{border-top:0}.ev.ad div{border-left:0;padding-left:0}.ev.ad time,.ev.ad small{color:rgba(21,22,26,.75)}.ev.ad .dot{background:rgba(21,22,26,.2);color:#15161a}
 .empty{color:var(--mute);font-size:14px;padding:6px 0}
-.clock{font:300 clamp(56px,11vh,92px)/1 var(--display)}
-.dt{font:400 clamp(20px,3.4vh,30px) var(--display);margin-top:8px;white-space:nowrap}
+.clock{font:300 clamp(46px,9vh,74px)/1 var(--display)}
+.dt{font:400 clamp(17px,2.8vh,24px) var(--display);margin-top:8px;white-space:nowrap}
 .wk{margin-left:12px;font:500 13px var(--sans);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;vertical-align:middle}
-#dinner a,#dinner>div{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
-#dinner img{width:56px;height:56px;border-radius:12px;object-fit:cover}
-#dinner b{font-weight:500;font-size:18px}
+.row2{display:flex;gap:12px;flex:none}.row2>.card{flex:1;min-width:0}
+#dinner{flex:none}#dinner h2{font-size:18px;margin-bottom:8px}
+#dinner .tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tm{display:flex;flex-direction:column;gap:6px;min-width:0;color:inherit;text-decoration:none}
+.tm img,.tm .ph{width:100%;height:clamp(52px,12vh,100px);object-fit:cover;border-radius:12px;display:block}
+.tm .ph{background:#2c2e36;display:grid;place-items:center;font-size:30px}
+.tm .lbl{margin-bottom:0}.tm b{font-weight:500;font-size:14px;line-height:1.25}
 .lbl{font-size:13px;color:var(--mute);margin-bottom:6px}
 .wnow{display:flex;gap:16px;align-items:center}.wi{font-size:clamp(44px,8vh,64px)}.wt{font:300 clamp(38px,7vh,56px)/1 var(--display)}.wd{font-size:14px;color:var(--mute);margin-top:4px}
 .hd{display:flex;justify-content:space-between;align-items:baseline}
@@ -93,11 +97,10 @@ h1{font:400 24px var(--display);margin-right:16px}
 </div>
 <div class="main">
 <div class="cols" id="v-home">
-  <section class="card"><h2>Today</h2><div id="rhythm"></div></section>
+  <section class="card"><div class="hd"><h2>Today</h2><span class="wk" id="wk"></span></div><div id="rhythm"></div></section>
   <div class="col">
-    <section class="card"><div class="clock" id="clock"></div><div class="dt" id="dt"></div></section>
+    <div class="row2"><section class="card" style="flex:1.15"><div class="clock" id="clock"></div><div class="dt" id="dt"></div></section><section class="card" id="wxbox"></section></div>
     <section class="card" id="dinner"></section>
-    <section class="card" id="wxbox"></section>
     <section class="card shop" style="flex:1"><div class="hd"><h2>Shopping list</h2><button id="clear">Clear ticked</button></div>
       <form id="add" class="add"><input id="item" placeholder="Add something…" aria-label="Add an item" autocomplete="off"><button class="pill">Add</button></form>
       <div class="list" id="shop"></div></section>
@@ -153,7 +156,7 @@ function tick(){
   const n=new Date(),h=n.getHours(),t=hm(n),d=n.toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'});
   $('#clock').textContent=t;
   $('#hello').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}`;
-  $('#dt').innerHTML=esc(d)+`<span class="wk">Week ${isoWeek(n)}</span>`;
+  $('#dt').textContent=d;$('#wk').textContent='Week '+isoWeek(n);
   $('#sct').textContent=t;$('#scd').textContent=d;
 }
 const WX=c=>c===0?['☀️','Clear']:c===1?['🌤️','Mostly clear']:c===2?['⛅','Partly cloudy']:c===3?['☁️','Overcast']:c<50?['🌫️','Fog']:c<60?['🌦️','Drizzle']:c<70?['🌧️','Rain']:c<80?['❄️','Snow']:c<90?['🌦️','Showers']:['⛈️','Thunderstorms'];
@@ -230,9 +233,9 @@ async function loadMeals(){
 }
 function meals(){
   const p=(S.meals&&S.meals.plan)||{},today=new Date(),t0=ymd(today),sat=addDays(today,-((today.getDay()+1)%7)),days=[...Array(7)].map((_,i)=>addDays(sat,i));
-  const tn=p[t0+'__Dinner'],u=tn&&tn.url?esc(tn.url):'';
-  const inner=tn&&tn.name?`${tn.img?`<img src="${esc(tn.img)}" alt="" referrerpolicy="no-referrer">`:''}<div><div class="lbl">Dinner tonight</div><b>${esc(tn.name)}</b></div>`:'<div><div class="lbl">Dinner tonight</div><b>Not planned yet</b></div>';
-  $('#dinner').innerHTML=u?`<a href="${u}">${inner}</a>`:inner;
+  $('#dinner').innerHTML='<h2>Today’s meals</h2><div class="tg">'+['Breakfast','Lunch','Dinner'].map(t=>{
+    const m=p[t0+'__'+t],ok=m&&m.name,url=ok&&m.url?esc(m.url):'';
+    return `<${url?'a href="'+url+'"':'div'} class="tm">${ok&&m.img?`<img src="${esc(m.img)}" alt="" referrerpolicy="no-referrer">`:'<div class="ph">🍽️</div>'}<div><div class="lbl">${t}</div><b>${ok?esc(m.name):'Not planned'}</b></div></${url?'a':'div'}>`}).join('')+'</div>';
   $('#mealsub').textContent=`${fmtD(ymd(sat))} – ${fmtD(ymd(days[6]))} · Week ${isoWeek(today)}`;
   if(!S.meals){$('#mealgrid').innerHTML='<p class="empty">Meal data not found.</p>';return}
   $('#mealgrid').innerHTML='<div></div>'+days.map(d=>`<div class="hd${ymd(d)===t0?' today':''}">${d.toLocaleDateString('en-NZ',{weekday:'short',day:'numeric'})}</div>`).join('')
