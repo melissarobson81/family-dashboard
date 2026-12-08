@@ -15,7 +15,7 @@
         "whole chicken",
         "1 green vegetable"
       ],
-      "lastPlanned": "2026-11-29"
+      "lastPlanned": "2026-11-01"
     },
     {
       "id": 12,
@@ -83,7 +83,7 @@
         "dried spaghetti",
         "parmesan cheese"
       ],
-      "lastPlanned": "2026-11-30",
+      "lastPlanned": "2026-10-28",
       "categories": [
         "Beef",
         "Pasta"
@@ -115,7 +115,7 @@
         "Dinner"
       ],
       "ingredients": [],
-      "lastPlanned": "2026-12-10"
+      "lastPlanned": "2026-11-05"
     },
     {
       "id": 17,
@@ -131,7 +131,7 @@
         "potatoes",
         "eggs"
       ],
-      "lastPlanned": "2026-11-13",
+      "lastPlanned": "2026-10-25",
       "categories": [
         "Pork",
         "Eggs"
@@ -157,10 +157,9 @@
         "1 can chilli beans",
         "1 mushroom soup sachet",
         "garlic",
-        "1 can tomatoes",
-        "Homemade bread"
+        "1 can tomatoes"
       ],
-      "lastPlanned": "2026-11-27",
+      "lastPlanned": null,
       "categories": [
         "Pork",
         "Eggs"
@@ -260,7 +259,7 @@
         "garlic",
         "butter"
       ],
-      "lastPlanned": "2026-11-20",
+      "lastPlanned": "2026-10-23",
       "url": "upnote://x-callback-url/openNote?noteId=a5dd6af6-77ac-4e47-af13-85398cf0d10e",
       "categories": [
         "Beef"
@@ -281,7 +280,7 @@
         "1 green vegetable",
         "potatoes"
       ],
-      "lastPlanned": "2026-11-25",
+      "lastPlanned": "2026-10-30",
       "url": "upnote://x-callback-url/openNote?noteId=5fd6f083-0ba3-4961-8863-dcc1fef73be0",
       "categories": [
         "Chicken"
@@ -388,7 +387,7 @@
         "eggs",
         "brown mushrooms"
       ],
-      "lastPlanned": "2026-12-02",
+      "lastPlanned": "2026-08-19",
       "categories": [
         "Chicken",
         "Pork",
@@ -821,7 +820,7 @@
         "1 can coconut milk",
         "500g chicken breast or thigh"
       ],
-      "lastPlanned": "2026-12-07",
+      "lastPlanned": "2026-11-04",
       "url": "upnote://x-callback-url/openNote?noteId=019be3aa-7f9a-713e-aa7b-1e1801346423",
       "categories": [
         "Chicken"
@@ -927,7 +926,7 @@
         "1 egg",
         "panko breadcrumbs"
       ],
-      "lastPlanned": "2026-11-21",
+      "lastPlanned": null,
       "url": "upnote://x-callback-url/openNote?noteId=d6f54111-6afc-471d-951d-3c0665db0a2c",
       "categories": [
         "Pork"
@@ -949,7 +948,7 @@
         "burger filling (lettuce & tomato etc)",
         "450g chicken mince"
       ],
-      "lastPlanned": "2026-12-04",
+      "lastPlanned": "2026-09-12",
       "url": "upnote://x-callback-url/openNote?noteId=f94e08aa-53cb-4b0f-9930-c497f89e22c8",
       "categories": [
         "Chicken"
@@ -1022,7 +1021,7 @@
         "eggs",
         "ham or bacon"
       ],
-      "lastPlanned": "2026-12-11"
+      "lastPlanned": "2026-10-12"
     },
     {
       "id": 55,
@@ -1086,7 +1085,7 @@
         "wraps",
         "wrap ingredients (lettuce or coleslaw & tomato etc)"
       ],
-      "lastPlanned": "2026-12-11",
+      "lastPlanned": "2026-11-01",
       "url": ""
     },
     {
@@ -1116,7 +1115,7 @@
         "Breakfast"
       ],
       "ingredients": [],
-      "lastPlanned": "2026-12-07"
+      "lastPlanned": "2026-11-06"
     },
     {
       "id": 62,
@@ -1139,7 +1138,7 @@
         "1 carrot",
         "300g thin egg noodles"
       ],
-      "lastPlanned": "2026-11-16"
+      "lastPlanned": "2026-10-19"
     },
     {
       "id": 63,
@@ -1154,7 +1153,7 @@
         "Breakfast"
       ],
       "ingredients": [],
-      "lastPlanned": "2026-12-06"
+      "lastPlanned": "2026-11-01"
     },
     {
       "id": 64,
@@ -1174,7 +1173,7 @@
         "1 green vegetable",
         "gravy"
       ],
-      "lastPlanned": "2026-11-08"
+      "lastPlanned": "2026-08-14"
     },
     {
       "id": 66,
@@ -1226,7 +1225,7 @@
         "tasty cheese",
         "protein cheese"
       ],
-      "lastPlanned": "2026-12-09"
+      "lastPlanned": "2026-08-28"
     },
     {
       "id": 68,
@@ -1269,7 +1268,7 @@
         "Chicken breast",
         "Spring onion"
       ],
-      "lastPlanned": "2026-12-04"
+      "lastPlanned": "2026-11-06"
     },
     {
       "id": 70,
@@ -1300,7 +1299,7 @@
     },
     {
       "id": 71,
-      "name": "Burrito Bowl - Chicken",
+      "name": "Burrito Bowl",
       "img": "https://lh3.googleusercontent.com/d/1R7EuCk98n5PJHDFeXu4HIX0_3rDCO_8g",
       "url": "",
       "category": "Chicken",
@@ -1385,7 +1384,7 @@
         "eggs",
         "cooked rice"
       ],
-      "lastPlanned": "2026-11-23"
+      "lastPlanned": "2026-10-26"
     },
     {
       "id": 75,
@@ -1409,48 +1408,6 @@
         "500g Beef Schnitzel"
       ],
       "lastPlanned": "2026-11-02"
-    },
-    {
-      "id": 76,
-      "name": "CBR",
-      "img": "https://lh3.googleusercontent.com/d/1xHu1OYUO-p2_X36nhLP2KpIuzg9GXZM9",
-      "url": "",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Chicken breast",
-        "Basmati Rice",
-        "Broccolli (or other green vege)"
-      ],
-      "lastPlanned": "2026-11-27"
-    },
-    {
-      "id": 77,
-      "name": "Burrito Bowl - Beef",
-      "img": "https://lh3.googleusercontent.com/d/1Mo-C3Kn1Rds2vIlfggpjkT9VMZmrasYL",
-      "url": "",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Salsa",
-        "Sour cream",
-        "Uncle Ben's Mexican Rice",
-        "Black beans",
-        "Frozen corn",
-        "Beef mince",
-        "Can of Chilli Beans"
-      ],
-      "lastPlanned": "2026-11-20"
     }
   ],
   "categories": [
@@ -4924,7 +4881,7 @@
     },
     "2026-09-01__Lunch": {
       "id": 71,
-      "name": "Burrito Bowl - Chicken",
+      "name": "Burrito Bowl",
       "img": "https://lh3.googleusercontent.com/d/1R7EuCk98n5PJHDFeXu4HIX0_3rDCO_8g",
       "url": "",
       "category": "Chicken",
@@ -4947,7 +4904,7 @@
     },
     "2026-08-31__Lunch": {
       "id": 71,
-      "name": "Burrito Bowl - Chicken",
+      "name": "Burrito Bowl",
       "img": "https://lh3.googleusercontent.com/d/1R7EuCk98n5PJHDFeXu4HIX0_3rDCO_8g",
       "url": "",
       "category": "Chicken",
@@ -4970,7 +4927,7 @@
     },
     "2026-09-02__Lunch": {
       "id": 71,
-      "name": "Burrito Bowl - Chicken",
+      "name": "Burrito Bowl",
       "img": "https://lh3.googleusercontent.com/d/1R7EuCk98n5PJHDFeXu4HIX0_3rDCO_8g",
       "url": "",
       "category": "Chicken",
@@ -4993,7 +4950,7 @@
     },
     "2026-09-03__Lunch": {
       "id": 71,
-      "name": "Burrito Bowl - Chicken",
+      "name": "Burrito Bowl",
       "img": "https://lh3.googleusercontent.com/d/1R7EuCk98n5PJHDFeXu4HIX0_3rDCO_8g",
       "url": "",
       "category": "Chicken",
@@ -5384,7 +5341,7 @@
     },
     "2026-09-04__Lunch": {
       "id": 71,
-      "name": "Burrito Bowl - Chicken",
+      "name": "Burrito Bowl",
       "img": "https://lh3.googleusercontent.com/d/1R7EuCk98n5PJHDFeXu4HIX0_3rDCO_8g",
       "url": "",
       "category": "Chicken",
@@ -8550,1719 +8507,16 @@
       "categories": [
         "Vegetarian"
       ]
-    },
-    "2026-11-09__Lunch": {
-      "id": 76,
-      "name": "CBR",
-      "img": "https://lh3.googleusercontent.com/d/1xHu1OYUO-p2_X36nhLP2KpIuzg9GXZM9",
-      "url": "",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Chicken breast",
-        "Basmati Rice",
-        "Broccolli (or other green vege)"
-      ],
-      "lastPlanned": null
-    },
-    "2026-11-10__Lunch": {
-      "id": 76,
-      "name": "CBR",
-      "img": "https://lh3.googleusercontent.com/d/1xHu1OYUO-p2_X36nhLP2KpIuzg9GXZM9",
-      "url": "",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Chicken breast",
-        "Basmati Rice",
-        "Broccolli (or other green vege)"
-      ],
-      "lastPlanned": "2026-11-09"
-    },
-    "2026-11-11__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-01",
-      "url": ""
-    },
-    "2026-11-12__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-11",
-      "url": ""
-    },
-    "2026-11-13__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-12",
-      "url": ""
-    },
-    "2026-11-09__Dinner": {
-      "id": 14,
-      "name": "Spaghetti Bolognese",
-      "img": "https://lh3.googleusercontent.com/d/11awYt4LAUl2n3pPsP58TWAWKmtrALjO2",
-      "category": "Beef",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "garlic",
-        "1 brown onion",
-        "500g beef mince",
-        "red wine",
-        "beef stock",
-        "tomato paste",
-        "dried spaghetti",
-        "parmesan cheese"
-      ],
-      "lastPlanned": "2026-10-28",
-      "categories": [
-        "Beef",
-        "Pasta"
-      ],
-      "url": "upnote://x-callback-url/openNote?noteId=019b3562-d5bd-77d0-9bde-20f1dd6e7c52"
-    },
-    "2026-11-10__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-05"
-    },
-    "2026-11-07__Dinner": {
-      "id": 11,
-      "name": "Roast Chicken & Veges",
-      "img": "https://lh3.googleusercontent.com/d/1yM8imEI_38aJd4G8utFYvQRozW1h7spO",
-      "category": "Chicken",
-      "mealTypes": [
-        "Dinner"
-      ],
-      "ingredients": [
-        "potatoes",
-        "carrots",
-        "gravy",
-        "whole chicken",
-        "1 green vegetable"
-      ],
-      "lastPlanned": "2026-11-01"
-    },
-    "2026-11-11__Dinner": {
-      "id": 28,
-      "name": "Master Stir Fry",
-      "img": "https://lh3.googleusercontent.com/d/1fr0UOYuHscKRrZU-OpTp7KdTM4kXC0j4",
-      "category": "Chicken",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "pork mince or chicken",
-        "2-minute noodles",
-        "1 can baby corn",
-        "1 carrot",
-        "1 pak choi",
-        "eggs",
-        "brown mushrooms"
-      ],
-      "lastPlanned": "2026-08-19",
-      "categories": [
-        "Chicken",
-        "Pork",
-        "Pasta"
-      ],
-      "url": "upnote://x-callback-url/openNote?noteId=1990c0b4-0378-4c3a-b1ef-87ce45988570"
-    },
-    "2026-11-12__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-10"
-    },
-    "2026-11-08__Lunch": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-08"
-    },
-    "2026-11-07__Lunch": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-08"
-    },
-    "2026-11-08__Dinner": {
-      "id": 64,
-      "name": "Schnitzel",
-      "img": "https://lh3.googleusercontent.com/d/1Rn6GnynAFyXFOV6XCGuttxMc1hjOUCLl",
-      "url": "",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Dinner"
-      ],
-      "ingredients": [
-        "Schnitzel",
-        "potato",
-        "1 green vegetable",
-        "gravy"
-      ],
-      "lastPlanned": "2026-08-14"
-    },
-    "2026-11-13__Dinner": {
-      "id": 17,
-      "name": "Quiche",
-      "img": "https://lh3.googleusercontent.com/d/18k6rvOR0fBE-mmBGIF0vxt3zhNgy9FOh",
-      "category": "Pork",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "bacon",
-        "potatoes",
-        "eggs"
-      ],
-      "lastPlanned": "2026-10-25",
-      "categories": [
-        "Pork",
-        "Eggs"
-      ],
-      "url": ""
-    },
-    "2026-11-14__Dinner": {
-      "id": 11,
-      "name": "Roast Chicken & Veges",
-      "img": "https://lh3.googleusercontent.com/d/1yM8imEI_38aJd4G8utFYvQRozW1h7spO",
-      "category": "Chicken",
-      "mealTypes": [
-        "Dinner"
-      ],
-      "ingredients": [
-        "potatoes",
-        "carrots",
-        "gravy",
-        "whole chicken",
-        "1 green vegetable"
-      ],
-      "lastPlanned": "2026-11-07"
-    },
-    "2026-11-16__Dinner": {
-      "id": 62,
-      "name": "Chicken Lo Mein",
-      "img": "https://lh3.googleusercontent.com/d/1S9sqROg03xpptJE3TxwGRR06WPh6sXTA",
-      "url": "upnote://x-callback-url/openNote?noteId=79492bf3-f67b-4aeb-aea2-e314fab1ac4e",
-      "category": "Chicken",
-      "categories": [
-        "Chicken",
-        "Pasta"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "500g chicken breast",
-        "1 brown onion",
-        "4 cups green cabbage",
-        "1 carrot",
-        "300g thin egg noodles"
-      ],
-      "lastPlanned": "2026-11-15"
-    },
-    "2026-11-17__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-12"
-    },
-    "2026-11-19__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-17"
-    },
-    "2026-11-18__Dinner": {
-      "id": 46,
-      "name": "Ginger & Coconut Chicken Curry",
-      "img": "https://lh3.googleusercontent.com/d/1rigL04JPQ9vZJI_5VZKi0MwLcH8kTSaR",
-      "category": "Chicken",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "garlic",
-        "ginger",
-        "1 broccoli",
-        "1 pak choi",
-        "1 can coconut milk",
-        "500g chicken breast or thigh"
-      ],
-      "lastPlanned": "2026-11-04",
-      "url": "upnote://x-callback-url/openNote?noteId=019be3aa-7f9a-713e-aa7b-1e1801346423",
-      "categories": [
-        "Chicken"
-      ]
-    },
-    "2026-11-16__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-10-12"
-    },
-    "2026-11-15__Dinner": {
-      "id": 51,
-      "name": "Chicken Big Mac burger",
-      "img": "https://lh3.googleusercontent.com/d/1ihqkJ1CbmssYy2yNxzhRc2nY-K4hCyrI",
-      "category": "Chicken",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "2 eggs",
-        "cornflakes",
-        "4 burger buns",
-        "burger filling (lettuce & tomato etc)",
-        "450g chicken mince"
-      ],
-      "lastPlanned": "2026-09-12",
-      "url": "upnote://x-callback-url/openNote?noteId=f94e08aa-53cb-4b0f-9930-c497f89e22c8",
-      "categories": [
-        "Chicken"
-      ]
-    },
-    "2026-11-16__Lunch": {
-      "id": 77,
-      "name": "Burrito Bowl - Beef",
-      "img": "https://lh3.googleusercontent.com/d/1Mo-C3Kn1Rds2vIlfggpjkT9VMZmrasYL",
-      "url": "",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Salsa",
-        "Sour cream",
-        "Uncle Ben's Mexican Rice",
-        "Black beans",
-        "Frozen corn",
-        "Beef mince",
-        "Can of Chilli Beans"
-      ],
-      "lastPlanned": null
-    },
-    "2026-11-18__Lunch": {
-      "id": 77,
-      "name": "Burrito Bowl - Beef",
-      "img": "https://lh3.googleusercontent.com/d/1Mo-C3Kn1Rds2vIlfggpjkT9VMZmrasYL",
-      "url": "",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Salsa",
-        "Sour cream",
-        "Uncle Ben's Mexican Rice",
-        "Black beans",
-        "Frozen corn",
-        "Beef mince",
-        "Can of Chilli Beans"
-      ],
-      "lastPlanned": "2026-11-16"
-    },
-    "2026-11-17__Lunch": {
-      "id": 77,
-      "name": "Burrito Bowl - Beef",
-      "img": "https://lh3.googleusercontent.com/d/1Mo-C3Kn1Rds2vIlfggpjkT9VMZmrasYL",
-      "url": "",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Salsa",
-        "Sour cream",
-        "Uncle Ben's Mexican Rice",
-        "Black beans",
-        "Frozen corn",
-        "Beef mince",
-        "Can of Chilli Beans"
-      ],
-      "lastPlanned": "2026-11-18"
-    },
-    "2026-11-19__Lunch": {
-      "id": 77,
-      "name": "Burrito Bowl - Beef",
-      "img": "https://lh3.googleusercontent.com/d/1Mo-C3Kn1Rds2vIlfggpjkT9VMZmrasYL",
-      "url": "",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Salsa",
-        "Sour cream",
-        "Uncle Ben's Mexican Rice",
-        "Black beans",
-        "Frozen corn",
-        "Beef mince",
-        "Can of Chilli Beans"
-      ],
-      "lastPlanned": "2026-11-18"
-    },
-    "2026-11-20__Lunch": {
-      "id": 77,
-      "name": "Burrito Bowl - Beef",
-      "img": "https://lh3.googleusercontent.com/d/1Mo-C3Kn1Rds2vIlfggpjkT9VMZmrasYL",
-      "url": "",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Salsa",
-        "Sour cream",
-        "Uncle Ben's Mexican Rice",
-        "Black beans",
-        "Frozen corn",
-        "Beef mince",
-        "Can of Chilli Beans"
-      ],
-      "lastPlanned": "2026-11-19"
-    },
-    "2026-11-17__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-16"
-    },
-    "2026-11-18__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-17"
-    },
-    "2026-11-19__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-18"
-    },
-    "2026-11-20__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-19"
-    },
-    "2026-11-14__Breakfast": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-08"
-    },
-    "2026-11-15__Breakfast": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-14"
-    },
-    "2026-11-14__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-13",
-      "url": ""
-    },
-    "2026-11-15__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-14",
-      "url": ""
-    },
-    "2026-11-20__Dinner": {
-      "id": 22,
-      "name": "Rosemary garlic steak",
-      "img": "https://lh3.googleusercontent.com/d/1xAL5Ugi586IRVwT25skjmOG2stZQsleq",
-      "category": "Beef",
-      "mealTypes": [
-        "Dinner"
-      ],
-      "ingredients": [
-        "beef rump",
-        "potatoes",
-        "green beans",
-        "garlic",
-        "butter"
-      ],
-      "lastPlanned": "2026-10-23",
-      "url": "upnote://x-callback-url/openNote?noteId=a5dd6af6-77ac-4e47-af13-85398cf0d10e",
-      "categories": [
-        "Beef"
-      ]
-    },
-    "2026-11-24__Lunch": {
-      "id": 76,
-      "name": "CBR",
-      "img": "https://lh3.googleusercontent.com/d/1xHu1OYUO-p2_X36nhLP2KpIuzg9GXZM9",
-      "url": "",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Chicken breast",
-        "Basmati Rice",
-        "Broccolli (or other green vege)"
-      ],
-      "lastPlanned": "2026-11-23"
-    },
-    "2026-11-25__Lunch": {
-      "id": 76,
-      "name": "CBR",
-      "img": "https://lh3.googleusercontent.com/d/1xHu1OYUO-p2_X36nhLP2KpIuzg9GXZM9",
-      "url": "",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Chicken breast",
-        "Basmati Rice",
-        "Broccolli (or other green vege)"
-      ],
-      "lastPlanned": "2026-11-24"
-    },
-    "2026-11-26__Lunch": {
-      "id": 76,
-      "name": "CBR",
-      "img": "https://lh3.googleusercontent.com/d/1xHu1OYUO-p2_X36nhLP2KpIuzg9GXZM9",
-      "url": "",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Chicken breast",
-        "Basmati Rice",
-        "Broccolli (or other green vege)"
-      ],
-      "lastPlanned": "2026-11-25"
-    },
-    "2026-11-27__Lunch": {
-      "id": 76,
-      "name": "CBR",
-      "img": "https://lh3.googleusercontent.com/d/1xHu1OYUO-p2_X36nhLP2KpIuzg9GXZM9",
-      "url": "",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Chicken breast",
-        "Basmati Rice",
-        "Broccolli (or other green vege)"
-      ],
-      "lastPlanned": "2026-11-26"
-    },
-    "2026-11-24__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-20"
-    },
-    "2026-11-26__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-24"
-    },
-    "2026-11-23__Lunch": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-26"
-    },
-    "2026-11-23__Breakfast": {
-      "id": 60,
-      "name": "Breakfast Protein Shake",
-      "img": "https://lh3.googleusercontent.com/d/11rfMmujQQja-tXXBBMy3KzUOybfu9hmH",
-      "category": "Vegetarian",
-      "categories": [
-        "Vegetarian"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-06"
-    },
-    "2026-11-25__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-26"
-    },
-    "2026-11-27__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-26"
-    },
-    "2026-11-21__Breakfast": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-15"
-    },
-    "2026-11-22__Breakfast": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-21"
-    },
-    "2026-11-22__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-15",
-      "url": ""
-    },
-    "2026-11-21__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-22",
-      "url": ""
-    },
-    "2026-11-23__Dinner": {
-      "id": 74,
-      "name": "Beef Fried Rice",
-      "img": "https://lh3.googleusercontent.com/d/1N4r0ZRQ-LE7aO1lI3DMex6HivaqRGEV7",
-      "url": "",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "Beef steak",
-        "dark soy sauce",
-        "stir fry vegetables (carrot-corn-peas-cabbage)",
-        "eggs",
-        "cooked rice"
-      ],
-      "lastPlanned": "2026-10-26"
-    },
-    "2026-11-24__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-19"
-    },
-    "2026-11-27__Dinner": {
-      "id": 18,
-      "name": "Shakshuka",
-      "img": "https://lh3.googleusercontent.com/d/1Q7B0-IuY1ThwM14A2lF7FrEkiYhfYrj6",
-      "category": "Pork",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "6 eggs",
-        "1 brown onion",
-        "2 red pepper",
-        "1 yellow pepper",
-        "chorizo",
-        "1 can chilli beans",
-        "1 mushroom soup sachet",
-        "garlic",
-        "1 can tomatoes",
-        "Homemade bread"
-      ],
-      "lastPlanned": "2026-11-25",
-      "categories": [
-        "Pork",
-        "Eggs"
-      ],
-      "url": "upnote://x-callback-url/openNote?noteId=6bc50bdf-1a6f-4aba-b1a2-fdcd7b46307e"
-    },
-    "2026-11-25__Dinner": {
-      "id": 23,
-      "name": "One-Pan Baked Chicken and Gravy",
-      "img": "https://lh3.googleusercontent.com/d/1dX_13N0brIEAp7S3dpF2KU_twQ81Cnh6",
-      "category": "Chicken",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "600g chicken thigh",
-        "beef stock",
-        "1 green vegetable",
-        "potatoes"
-      ],
-      "lastPlanned": "2026-10-30",
-      "url": "upnote://x-callback-url/openNote?noteId=5fd6f083-0ba3-4961-8863-dcc1fef73be0",
-      "categories": [
-        "Chicken"
-      ]
-    },
-    "2026-11-26__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-24"
-    },
-    "2026-11-22__Dinner": {
-      "id": 11,
-      "name": "Roast Chicken & Veges",
-      "img": "https://lh3.googleusercontent.com/d/1yM8imEI_38aJd4G8utFYvQRozW1h7spO",
-      "category": "Chicken",
-      "mealTypes": [
-        "Dinner"
-      ],
-      "ingredients": [
-        "potatoes",
-        "carrots",
-        "gravy",
-        "whole chicken",
-        "1 green vegetable"
-      ],
-      "lastPlanned": "2026-11-21"
-    },
-    "2026-11-21__Dinner": {
-      "id": 50,
-      "name": "Thai-style pork cakes",
-      "img": "https://lh3.googleusercontent.com/d/1j-ayJO0F-wb9srmK82tbTi62fie6LnVJ",
-      "category": "Pork",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "1 green vegetable",
-        "potatoes",
-        "600g pork mince",
-        "1 carrot",
-        "1 red onion",
-        "ginger",
-        "1 egg",
-        "panko breadcrumbs"
-      ],
-      "lastPlanned": null,
-      "url": "upnote://x-callback-url/openNote?noteId=d6f54111-6afc-471d-951d-3c0665db0a2c",
-      "categories": [
-        "Pork"
-      ]
-    },
-    "2026-11-28__Breakfast": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-22"
-    },
-    "2026-11-29__Breakfast": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-28"
-    },
-    "2026-11-28__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-22",
-      "url": ""
-    },
-    "2026-11-29__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-28",
-      "url": ""
-    },
-    "2026-12-01__Lunch": {
-      "id": 69,
-      "name": "Potato Salad with Chicken",
-      "img": "https://lh3.googleusercontent.com/d/1Q_NGZUehFmbX2PBJ5GXY4olwQV-Q4VPK",
-      "url": "upnote://x-callback-url/openNote?noteId=019fd01a-43ce-763f-b3d0-6e9c36a80b5e",
-      "category": "Chicken",
-      "categories": [
-        "Chicken",
-        "Pork"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Potatoes",
-        "Eggs",
-        "Light mayonnaise",
-        "Bacon",
-        "Chicken breast",
-        "Spring onion"
-      ],
-      "lastPlanned": "2026-11-30"
-    },
-    "2026-12-02__Lunch": {
-      "id": 69,
-      "name": "Potato Salad with Chicken",
-      "img": "https://lh3.googleusercontent.com/d/1Q_NGZUehFmbX2PBJ5GXY4olwQV-Q4VPK",
-      "url": "upnote://x-callback-url/openNote?noteId=019fd01a-43ce-763f-b3d0-6e9c36a80b5e",
-      "category": "Chicken",
-      "categories": [
-        "Chicken",
-        "Pork"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Potatoes",
-        "Eggs",
-        "Light mayonnaise",
-        "Bacon",
-        "Chicken breast",
-        "Spring onion"
-      ],
-      "lastPlanned": "2026-12-01"
-    },
-    "2026-12-03__Lunch": {
-      "id": 69,
-      "name": "Potato Salad with Chicken",
-      "img": "https://lh3.googleusercontent.com/d/1Q_NGZUehFmbX2PBJ5GXY4olwQV-Q4VPK",
-      "url": "upnote://x-callback-url/openNote?noteId=019fd01a-43ce-763f-b3d0-6e9c36a80b5e",
-      "category": "Chicken",
-      "categories": [
-        "Chicken",
-        "Pork"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Potatoes",
-        "Eggs",
-        "Light mayonnaise",
-        "Bacon",
-        "Chicken breast",
-        "Spring onion"
-      ],
-      "lastPlanned": "2026-12-03"
-    },
-    "2026-12-04__Lunch": {
-      "id": 69,
-      "name": "Potato Salad with Chicken",
-      "img": "https://lh3.googleusercontent.com/d/1Q_NGZUehFmbX2PBJ5GXY4olwQV-Q4VPK",
-      "url": "upnote://x-callback-url/openNote?noteId=019fd01a-43ce-763f-b3d0-6e9c36a80b5e",
-      "category": "Chicken",
-      "categories": [
-        "Chicken",
-        "Pork"
-      ],
-      "mealTypes": [
-        "Lunch"
-      ],
-      "ingredients": [
-        "Potatoes",
-        "Eggs",
-        "Light mayonnaise",
-        "Bacon",
-        "Chicken breast",
-        "Spring onion"
-      ],
-      "lastPlanned": "2026-12-03"
-    },
-    "2026-11-30__Breakfast": {
-      "id": 60,
-      "name": "Breakfast Protein Shake",
-      "img": "https://lh3.googleusercontent.com/d/11rfMmujQQja-tXXBBMy3KzUOybfu9hmH",
-      "category": "Vegetarian",
-      "categories": [
-        "Vegetarian"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-23"
-    },
-    "2026-11-30__Lunch": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-27"
-    },
-    "2026-12-01__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-11-30"
-    },
-    "2026-12-02__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-12-01"
-    },
-    "2026-12-03__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-12-02"
-    },
-    "2026-12-04__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-12-03"
-    },
-    "2026-11-30__Dinner": {
-      "id": 14,
-      "name": "Spaghetti Bolognese",
-      "img": "https://lh3.googleusercontent.com/d/11awYt4LAUl2n3pPsP58TWAWKmtrALjO2",
-      "category": "Beef",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "garlic",
-        "1 brown onion",
-        "500g beef mince",
-        "red wine",
-        "beef stock",
-        "tomato paste",
-        "dried spaghetti",
-        "parmesan cheese"
-      ],
-      "lastPlanned": "2026-11-09",
-      "categories": [
-        "Beef",
-        "Pasta"
-      ],
-      "url": "upnote://x-callback-url/openNote?noteId=019b3562-d5bd-77d0-9bde-20f1dd6e7c52"
-    },
-    "2026-12-01__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-26"
-    },
-    "2026-12-03__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-12-01"
-    },
-    "2026-12-02__Dinner": {
-      "id": 28,
-      "name": "Master Stir Fry",
-      "img": "https://lh3.googleusercontent.com/d/1fr0UOYuHscKRrZU-OpTp7KdTM4kXC0j4",
-      "category": "Chicken",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "pork mince or chicken",
-        "2-minute noodles",
-        "1 can baby corn",
-        "1 carrot",
-        "1 pak choi",
-        "eggs",
-        "brown mushrooms"
-      ],
-      "lastPlanned": "2026-11-11",
-      "categories": [
-        "Chicken",
-        "Pork",
-        "Pasta"
-      ],
-      "url": "upnote://x-callback-url/openNote?noteId=1990c0b4-0378-4c3a-b1ef-87ce45988570"
-    },
-    "2026-11-29__Dinner": {
-      "id": 11,
-      "name": "Roast Chicken & Veges",
-      "img": "https://lh3.googleusercontent.com/d/1yM8imEI_38aJd4G8utFYvQRozW1h7spO",
-      "category": "Chicken",
-      "mealTypes": [
-        "Dinner"
-      ],
-      "ingredients": [
-        "potatoes",
-        "carrots",
-        "gravy",
-        "whole chicken",
-        "1 green vegetable"
-      ],
-      "lastPlanned": "2026-11-28"
-    },
-    "2026-11-28__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-12-03"
-    },
-    "2026-12-04__Dinner": {
-      "id": 51,
-      "name": "Chicken Big Mac burger",
-      "img": "https://lh3.googleusercontent.com/d/1ihqkJ1CbmssYy2yNxzhRc2nY-K4hCyrI",
-      "category": "Chicken",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "2 eggs",
-        "cornflakes",
-        "4 burger buns",
-        "burger filling (lettuce & tomato etc)",
-        "450g chicken mince"
-      ],
-      "lastPlanned": "2026-11-15",
-      "url": "upnote://x-callback-url/openNote?noteId=f94e08aa-53cb-4b0f-9930-c497f89e22c8",
-      "categories": [
-        "Chicken"
-      ]
-    },
-    "2026-12-08__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-12-04"
-    },
-    "2026-12-09__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-11-29",
-      "url": ""
-    },
-    "2026-12-08__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-12-09",
-      "url": ""
-    },
-    "2026-12-10__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-12-09",
-      "url": ""
-    },
-    "2026-12-07__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-12-10",
-      "url": ""
-    },
-    "2026-12-09__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-12-08"
-    },
-    "2026-12-10__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-12-09"
-    },
-    "2026-12-07__Breakfast": {
-      "id": 60,
-      "name": "Breakfast Protein Shake",
-      "img": "https://lh3.googleusercontent.com/d/11rfMmujQQja-tXXBBMy3KzUOybfu9hmH",
-      "category": "Vegetarian",
-      "categories": [
-        "Vegetarian"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-11-30"
-    },
-    "2026-12-07__Dinner": {
-      "id": 46,
-      "name": "Ginger & Coconut Chicken Curry",
-      "img": "https://lh3.googleusercontent.com/d/1rigL04JPQ9vZJI_5VZKi0MwLcH8kTSaR",
-      "category": "Chicken",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "garlic",
-        "ginger",
-        "1 broccoli",
-        "1 pak choi",
-        "1 can coconut milk",
-        "500g chicken breast or thigh"
-      ],
-      "lastPlanned": "2026-12-08",
-      "url": "upnote://x-callback-url/openNote?noteId=019be3aa-7f9a-713e-aa7b-1e1801346423",
-      "categories": [
-        "Chicken"
-      ]
-    },
-    "2026-12-08__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-12-11"
-    },
-    "2026-12-09__Dinner": {
-      "id": 67,
-      "name": "Beef Nachos",
-      "img": "https://lh3.googleusercontent.com/d/1tJ4op91CQW1UT8lY_XbisVYL3zsjBCo7",
-      "url": "upnote://x-callback-url/openNote?noteId=019fc147-daa2-75ee-8178-ade0b244037b",
-      "category": "Beef",
-      "categories": [
-        "Beef"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "500g beef mince",
-        "corn chips",
-        "sour cream",
-        "salsa",
-        "brown onion",
-        "garlic",
-        "2T tomato paste",
-        "tasty cheese",
-        "protein cheese"
-      ],
-      "lastPlanned": "2026-12-10"
-    },
-    "2026-12-10__Dinner": {
-      "id": 16,
-      "name": "Leftovers",
-      "img": "https://lh3.googleusercontent.com/d/1BW-LAlW1C7a7t8dMoD17ps_1MuwF8QRg",
-      "category": "",
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-12-11"
-    },
-    "2026-12-11__Lunch": {
-      "id": 58,
-      "name": "Chicken Wraps",
-      "img": "https://lh3.googleusercontent.com/d/1Yx3aOp3rDUpPGqRbHv62TRbf1tUMcDd5",
-      "category": "Chicken",
-      "categories": [
-        "Chicken"
-      ],
-      "mealTypes": [
-        "Lunch",
-        "Dinner"
-      ],
-      "ingredients": [
-        "crumbed chicken",
-        "wraps",
-        "wrap ingredients (lettuce or coleslaw & tomato etc)"
-      ],
-      "lastPlanned": "2026-12-10",
-      "url": ""
-    },
-    "2026-12-06__Dinner": {
-      "id": 63,
-      "name": "Scrambled Eggs",
-      "img": "https://lh3.googleusercontent.com/d/1Ib9No0akPj159cVt1OnD9kQceSf6JsGz",
-      "url": "",
-      "category": "Eggs",
-      "categories": [
-        "Eggs"
-      ],
-      "mealTypes": [
-        "Breakfast"
-      ],
-      "ingredients": [],
-      "lastPlanned": "2026-12-05"
-    },
-    "2026-12-05__Dinner": {
-      "_isNote": true,
-      "_noteId": "note_1796323764988",
-      "_noteText": "PAC party"
-    },
-    "2026-12-06__Lunch": {
-      "_isNote": true,
-      "_noteId": "note_1796323777105",
-      "_noteText": "Lochlann Party"
-    },
-    "2026-12-11__Breakfast": {
-      "id": 54,
-      "name": "Breakfast Bagels",
-      "img": "https://lh3.googleusercontent.com/d/1XzjnxBdGKeDuW-z_ZLE2uNCEGTHud2rm",
-      "category": "",
-      "mealTypes": [
-        "Breakfast",
-        "Lunch"
-      ],
-      "ingredients": [
-        "bagel",
-        "eggs",
-        "ham or bacon"
-      ],
-      "lastPlanned": "2026-12-10"
     }
   },
-  "weekStart": "2026-12-05",
-  "nextId": 78,
+  "weekStart": "2026-10-31",
+  "nextId": 76,
   "shoppingChecked": {},
-  "lastBackup": "2026-12-07T20:32:19.122Z",
+  "lastBackup": "2026-11-03T03:26:01.948Z",
   "weekNotes": {
     "2026-07-02": "dgfg",
     "2026-06-28": "TEst",
     "2026-06-16": "TEst"
   },
-  "noteCards": [
-    {
-      "id": "note_1796323764988",
-      "text": "PAC party"
-    },
-    {
-      "id": "note_1796323777105",
-      "text": "Lochlann Party"
-    }
-  ]
+  "noteCards": []
 }
