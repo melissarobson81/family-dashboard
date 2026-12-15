@@ -13,13 +13,13 @@
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{height:100%}
-body{height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.35 var(--sans);padding:12px 20px;display:flex;flex-direction:column;gap:12px}
+body{height:100vh;height:100dvh;height:var(--h,100dvh);overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.35 var(--sans);padding:12px 20px;display:flex;flex-direction:column;gap:12px}
 button{font-family:inherit;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a99fd6;outline-offset:2px}
 .top{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap}
-h1{font:400 24px var(--display);margin-right:16px}
+h1{font:400 24px var(--display);margin-right:10px}
 .nav{display:flex;gap:4px}
-.nav button{background:none;border:0;padding:8px 16px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer}
+.nav button{background:none;border:0;padding:8px 12px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer}
 .nav button.on{background:var(--line)}
 .sp{flex:1}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
@@ -65,7 +65,9 @@ h1{font:400 24px var(--display);margin-right:16px}
 .shop .x{margin-left:auto;background:none;border:0;font-size:22px;color:var(--mute);cursor:pointer;padding:0 6px}
 .bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 12px;flex:none}.bars .bn{margin:0}
 .days{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;overflow:auto}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;overflow:auto;display:flex;flex-direction:column}.day>*{flex:none}
+.utk{margin-top:auto;border-top:1px solid var(--line);padding-top:6px}.utk .tl{font-size:11px;color:var(--mute);margin-bottom:2px}
+.utk label{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13.5px;cursor:pointer}.utk input{width:18px;height:18px;accent-color:#efecf4}.utk input:checked+span{text-decoration:line-through;color:var(--mute)}
 .day h3{font:400 20px var(--display)}.day h3+small{display:block;color:var(--mute);font-size:13px;margin-bottom:10px}
 .ue{border-left:5px solid var(--c);padding:1px 0 1px 10px;margin-bottom:10px}.ue b{display:block;font-weight:500;font-size:14.5px;line-height:1.25}.ue small{color:var(--mute);font-size:12.5px}
 .ue.ad{background:var(--c);border-left:0;border-radius:9px;padding:7px 10px;color:#15161a}.ue.ad small{color:rgba(21,22,26,.75)}
@@ -101,6 +103,19 @@ h1{font:400 24px var(--display);margin-right:16px}
 .ev.ad[style*="#0b0b0d"] small,.ev.ad[style*="#0b0b0d"] time,.ue.ad[style*="#0b0b0d"] small{color:#a09db0}
 .ev.ad[style*="#0b0b0d"] .dot{background:#2b2d36;color:#efecf4}
 .bn[style*="#0b0b0d"]{border-left-color:#8a8696;background:#111215!important}
+.mh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;flex:none;text-align:center;color:var(--mute);font:500 13px var(--sans)}
+.mwk{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.mrow{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px}
+.mbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 8px;flex:none}
+.mb{border-left:4px solid var(--c);border-radius:6px;padding:0 8px;font-size:11.5px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdays{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.mcell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px 8px;overflow:hidden;min-height:0}
+.mcell.past{opacity:.4}.mcell.beyond{opacity:.55}.mcell.today{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.mn{font:500 13px var(--sans);color:var(--mute)}.mcell.today .mn{color:var(--ink);font-weight:600}
+.mc{border-left:3px solid var(--c);padding-left:6px;font-size:11.5px;line-height:1.25;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc.ad{background:var(--c);border-left:0;border-radius:5px;padding:0 6px;color:#15161a}
+.mm{font-size:11px;color:var(--mute);margin-top:2px}
+.mb[style*="#0b0b0d"],.mc[style*="#0b0b0d"]{border-left-color:#8a8696}.mc.ad[style*="#0b0b0d"]{color:#efecf4;box-shadow:inset 0 0 0 1px #6b6878}
 #ss{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;background:#000}
 .sl{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity 1.6s}.sl.on{opacity:1}
 .sl .b{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center}
@@ -112,13 +127,12 @@ h1{font:400 24px var(--display);margin-right:16px}
 </head>
 <body>
 <div class="top"><h1 id="hello"></h1>
-  <div class="nav"><button data-v="home" class="on">Home</button><button data-v="cal">Calendar</button><button data-v="meals">Meal planner</button><button data-v="pac">Pac Timetable</button></div>
+  <div class="nav"><button data-v="home" class="on">Home</button><button data-v="cal">Upcoming</button><button data-v="month">Calendar</button><button data-v="meals">Meal planner</button><button data-v="pac">Pac Timetable</button></div>
   <div class="sp"></div>
   <span class="gnote" id="gnote" hidden></span>
   <button class="pill" id="rbtn">Refresh</button>
   <button class="pill" id="gbtn">Connect Google</button>
   <button class="pill" id="fsbtn">Full screen</button>
-  <div class="chips" id="chips"></div>
 </div>
 <div class="main">
 <div class="cols" id="v-home">
@@ -133,6 +147,7 @@ h1{font:400 24px var(--display);margin-right:16px}
 </div>
 <div class="view" id="v-cal" hidden><div><div class="ttl">Upcoming</div><div class="sub">The next five days</div></div>
   <div class="bars" id="calbars"></div><div class="days" id="caldays"></div><div class="calwx" id="calwx"></div></div>
+<div class="view" id="v-month" hidden><div class="mh"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="mwk" id="mweeks"></div></div>
 <div class="view" id="v-meals" hidden><div><div class="ttl">Meal planner</div><div class="sub" id="mealsub"></div></div>
   <div class="mp" id="mealgrid"></div></div>
 <div class="view" id="v-pac" hidden><div class="pg" id="pacgrid"></div></div>
@@ -212,12 +227,12 @@ async function weather(){
   }catch{box.innerHTML='<div class="lbl">Weather unavailable right now</div>'}
 }
 function calwx(){const d=S.fc,el=$('#calwx');if(!d)return;el.innerHTML=[1,2,3,4,5].map(i=>`<div class="wxt"><span>${WX(d.weather_code[i])[0]}</span><div><b>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°</b><small>Rain ${d.precipitation_probability_max[i]}%</small></div></div>`).join('')}
-function chips(){
-  $('#chips').innerHTML=CONFIG.family.map(f=>`<button class="chip ${S.filter===f.id?'on':''}" data-id="${f.id}" style="background:${f.color}" aria-label="Show ${esc(f.name)} only" aria-pressed="${S.filter===f.id}">${esc(f.init)}</button>`).join('');
-}
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.filter=S.filter===b.dataset.id?null:b.dataset.id;chips();rhythm()};
+function fit(){document.documentElement.style.setProperty('--h',innerHeight+'px')}
+['resize','orientationchange','fullscreenchange'].forEach(n=>addEventListener(n,()=>{fit();setTimeout(fit,300);setTimeout(fit,1200)}));
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+fit();
 function go(v){
-  ['home','cal','meals','pac'].forEach(n=>{$('#v-'+n).hidden=n!==v});
+  ['home','cal','month','meals','pac'].forEach(n=>{$('#v-'+n).hidden=n!==v});
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
 }
 $('.nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
@@ -246,14 +261,32 @@ function rhythm(){
   $('#calbars').innerHTML=up.map(e=>{const f=I.find(i=>D[i]>=e.day),l=I.filter(i=>D[i]<=e.end).pop();return bn(e,`grid-column:${f}/${l+1}`)}).join('');
   $('#caldays').innerHTML=I.map(i=>{
     const d=addDays(new Date(),i),list=one.filter(e=>e.day===D[i]);
+    const tk=(S.tasks||[]).filter(t=>t.due&&t.due.slice(0,10)===D[i]&&(t.status!=='completed'||(t.completed&&ymd(new Date(t.completed))===ymd(new Date()))));
     return `<div class="day"><h3>${i===1?'Tomorrow':d.toLocaleDateString('en-NZ',{weekday:'long'})}</h3><small>${d.toLocaleDateString('en-NZ',{day:'numeric',month:'short'})}</small>`
-      +(list.length?list.map(e=>{const m=fam(e.member);return `<div class="ue${e.allDay?' ad':''}" style="--c:${m?m.color:'#8d8a9c'}"><b>${esc(e.title)}</b><small>${e.allDay?'All day':hm(e.s)} · ${m?esc(m.name):'Everyone'}</small></div>`}).join(''):'<p class="empty">Nothing on</p>')+'</div>';
+      +(list.length?list.map(e=>{const m=fam(e.member);return `<div class="ue${e.allDay?' ad':''}" style="--c:${m?m.color:'#8d8a9c'}"><b>${esc(e.title)}</b><small>${e.allDay?'All day':hm(e.s)} · ${m?esc(m.name):'Everyone'}</small></div>`}).join(''):'<p class="empty">Nothing on</p>')
+      +(tk.length?`<div class="utk"><div class="tl">Tasks</div>${tk.map(t=>`<label><input type="checkbox" data-id="${t.id}" ${t.status==='completed'?'checked':''}><span>${esc(t.title)}</span></label>`).join('')}</div>`:'')+'</div>';
   }).join('');
+}
+function month(){
+  const ev=(S.events||[]).filter(e=>!S.filter||e.member===S.filter||!CONFIG.family.some(f=>f.id===e.member));
+  const td=new Date();td.setHours(0,0,0,0);const T=ymd(td),mon=addDays(td,-((td.getDay()+6)%7)),L=ymd(addDays(td,29)),nW=Math.ceil((Math.round((addDays(td,29)-mon)/864e5)+1)/7);
+  const one=ev.filter(e=>!e.multi),multi=ev.filter(e=>e.multi),col=e=>{const m=fam(e.member);return m?m.color:'#8d8a9c'};
+  let o='';
+  for(let w=0;w<nW;w++){
+    const ws=addDays(mon,w*7),W=[...Array(7)].map((_,i)=>ymd(addDays(ws,i)));
+    const bars=multi.filter(e=>e.end>=W[0]&&e.day<=W[6]).slice(0,2).map((e,k)=>{const s=W.findIndex(d=>d>=e.day),t=W.filter(d=>d<=e.end).length-1,c=col(e);
+      return `<div class="mb" style="--c:${c};background:${tint(c,.28)};grid-column:${s+1}/${t+2};grid-row:${k+1}">${esc(e.title)}</div>`}).join('');
+    const cells=W.map((k,i)=>{const d=addDays(ws,i),list=one.filter(e=>e.day===k),first=d.getDate()===1||(w===0&&i===0);
+      return `<div class="mcell${k<T?' past':''}${k===T?' today':''}${k>L?' beyond':''}"><span class="mn">${d.getDate()}${first?' '+d.toLocaleDateString('en-NZ',{month:'short'}):''}</span>`
+        +list.slice(0,2).map(e=>`<div class="mc${e.allDay?' ad':''}" style="--c:${col(e)}">${e.allDay?'':hm(e.s)+' '}${esc(e.title)}</div>`).join('')+(list.length>2?`<div class="mm">+${list.length-2} more</div>`:'')+'</div>'}).join('');
+    o+=`<div class="mrow"><div class="mbars">${bars}</div><div class="mdays">${cells}</div></div>`;
+  }
+  $('#mweeks').innerHTML=o;
 }
 async function g(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+S.token}});if(!r.ok)throw new Error(r.status);return r}
 async function loadCalendar(){
   const cals=(await (await g('https://www.googleapis.com/calendar/v3/users/me/calendarList')).json()).items||[];
-  const t0=new Date();t0.setHours(0,0,0,0);const q=new URLSearchParams({timeMin:t0.toISOString(),timeMax:addDays(t0,6).toISOString(),singleEvents:true,orderBy:'startTime',maxResults:'150'});
+  const t0=new Date();t0.setHours(0,0,0,0);const q=new URLSearchParams({timeMin:t0.toISOString(),timeMax:addDays(t0,31).toISOString(),singleEvents:true,orderBy:'startTime',maxResults:'250'});
   const out=[];
   await Promise.all(cals.map(async c=>{
     const nm=(c.summaryOverride||c.summary||'').toLowerCase(), key=Object.keys(CONFIG.calendars).find(k=>k.toLowerCase()===nm), m=key?fam(CONFIG.calendars[key]):null;
@@ -287,12 +320,12 @@ function tasks(){
   const row=t=>`<label><input type="checkbox" data-id="${t.id}" ${t.status==='completed'?'checked':''}><span>${esc(t.title)}</span>${t.status!=='completed'&&t.due&&dd(t)<T?'<small>Overdue</small>':''}</label>`;
   el.innerHTML='<h3>Tasks</h3>'+([...open,...done].map(row).join('')||'<p class="empty">Nothing to do.</p>');
 }
-$('#tasks').onchange=async e=>{
+document.addEventListener('change',async e=>{if(!e.target.closest('.tk,.utk'))return;
   const id=e.target.dataset.id;if(!id)return;const t=S.tasks.find(x=>x.id===id),done=e.target.checked;
   try{const r=await fetch(`https://tasks.googleapis.com/tasks/v1/lists/${S.tl}/tasks/${id}`,{method:'PATCH',headers:{Authorization:'Bearer '+S.token,'Content-Type':'application/json'},body:JSON.stringify(done?{status:'completed'}:{status:'needsAction',completed:null})});
     if(!r.ok)throw 0;t.status=done?'completed':'needsAction';t.completed=done?new Date().toISOString():null}catch{e.target.checked=!done}
-  tasks();
-};
+  tasks();rhythm();
+});
 /* ----- pac timetable ----- */
 function pac(){
   const P=CONFIG.pac,keys=Object.keys(P.colors),H0=5,H1=21,span=(H1-H0)*60,now=new Date(),dow=(now.getDay()+6)%7,nm=now.getHours()*60+now.getMinutes();
@@ -342,14 +375,14 @@ function setConn(on){
   const b=$('#gbtn'),n=$('#gnote');
   b.className='pill '+(on?'g-on':'g-off');
   b.textContent=on?'Google connected':(S.was?'Reconnect Google':'Connect Google');
-  n.hidden=on;n.textContent=S.was?'Google disconnected. Tap Reconnect':'Not connected. Tap Connect Google';
+  n.hidden=on;n.textContent=S.was?'Google disconnected':'Not connected';
   if(!on)S.token=null;
 }
 async function refresh(){
   await loadMeals();
   if(S.token){try{await loadCalendar()}catch(e){if(String(e).includes('401'))setConn(false)}}
   if(S.token){try{await loadTasks()}catch(e){if(String(e).includes('401'))setConn(false)}}
-  meals();rhythm();tasks();
+  meals();rhythm();month();tasks();
 }
 function connect(){
   if(!CONFIG.googleClientId){alert('Add your Google client ID in the CONFIG block at the top of the file to connect.');return}
@@ -406,7 +439,7 @@ let wl;const lock=async()=>{try{wl=await navigator.wakeLock.request('screen')}ca
 lock();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lock()});
 
 tick();setInterval(tick,1000);shop();
-chips();weather();pac();setInterval(pac,60000);tasks();setInterval(weather,15*60e3);
+weather();pac();setInterval(pac,60000);tasks();setInterval(weather,15*60e3);
 setConn(false);S.events=[];refresh();setInterval(refresh,10*60e3);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 loadCached();idle();
