@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-NZ"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f3d47"><title>Shopping</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:#2f3d47;color:#fff;font:15px/1.35 'Figtree',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+.hd{padding:calc(10px + env(safe-area-inset-top)) 16px 6px;flex:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font:500 28px 'Outfit',sans-serif;margin-top:6px}
+.pill{background:#243139;border:0;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.body{flex:1;overflow:auto;padding:0 14px 16px}
+.sb{border-radius:10px;padding:7px 14px;font:500 17px 'Outfit',sans-serif;margin:14px 0 4px}
+.ai{font-size:12.5px;color:#a8b0b8;margin:8px 4px 4px}
+.t{display:flex;align-items:center;gap:12px;background:#F26B6F;border-radius:12px;min-height:50px;padding:6px 12px;margin-bottom:5px;cursor:pointer}
+.t.done{background:#6fb8ad}
+.t .e{font-size:26px;width:34px;text-align:center}.t div{flex:1}.t b{font-weight:500;font-size:15.5px;display:block}.t small{font-size:12px;opacity:.9}
+.t i{font-style:normal;background:rgba(255,255,255,.28);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
+.t.done b{text-decoration:line-through}
+.rec h3{font:500 17px 'Outfit',sans-serif;display:flex;justify-content:space-between;align-items:center;margin:16px 2px 8px}
+.empty{color:#a8b0b8;text-align:center;padding:40px 10px}
+.add{flex:none;background:#243139;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+.inp{display:flex;gap:10px;align-items:center}
+.inp input{flex:1;min-width:0;background:#fff;color:#15161a;border:0;border-radius:12px;height:46px;padding:0 14px;font-size:16px}
+.fab{width:46px;height:46px;border-radius:50%;background:#1f8a6e;border:0;font-size:28px;cursor:pointer}
+.sug{max-height:46vh;overflow:auto;margin-bottom:8px}
+.s{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid #3c4c57;cursor:pointer}
+.s .e{font-size:26px;width:34px;text-align:center}.s b{font-weight:500;display:block}.s small{color:#a8b0b8;font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#243139;border-radius:24px 24px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:88vh;overflow:auto}
+.chip{display:inline-block;border-radius:10px;padding:8px 12px;margin:0 6px 8px 0;font:500 14px 'Outfit',sans-serif;border:2px solid transparent;cursor:pointer;background:#3a4a55}
+.chip.on{border-color:#fff}
+.lbl{font-size:12.5px;color:#a8b0b8;margin:6px 0}
+.ar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14.5px;margin-bottom:4px;background:#2f3d47;cursor:pointer}
+.ar.on{background:#3a5163;outline:2px solid #fff}
+.btn{display:block;width:100%;background:#1f8a6e;border:0;border-radius:12px;padding:12px;text-align:center;font-weight:600;margin-top:10px;cursor:pointer}
+.btn.dim{background:#3a5163}.btn[disabled]{opacity:.4}
+.eb{font-size:34px;background:#2f3d47;border:0;border-radius:12px;padding:4px 10px;cursor:pointer}
+.nm{background:#2f3d47;border:0;border-radius:10px;padding:9px 12px;width:100%;font-size:16px;margin:4px 0 8px}
+.tabs{display:flex;gap:6px;overflow:auto;margin:10px 0}.tabs .chip{white-space:nowrap;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}
+.grid button{background:#2f3d47;border:0;border-radius:10px;font-size:30px;padding:8px 0;cursor:pointer}
+.er{display:flex;align-items:center;gap:6px;background:#2f3d47;border-radius:10px;padding:0 8px;min-height:42px;margin-bottom:4px;font-size:14px}
+.er span{flex:1;padding:6px 4px}.er button{background:none;border:0;font-size:17px;padding:8px;cursor:pointer;color:#cfd6dc}
+.mi{display:block;width:100%;text-align:left;background:#2f3d47;border:0;border-radius:10px;padding:13px 14px;margin-bottom:5px;font-size:15px;cursor:pointer}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),LS='robson-shopping-v1';
+const lum=c=>{const n=parseInt(c.slice(1),16);return((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255},ink=c=>lum(c)>.62?'#15161a':'#fff';
+const mk=(n,c,a)=>({id:uid(),name:n,color:c,aisles:a.map(x=>({id:uid(),name:x}))});
+const DEF=()=>({shops:[
+ mk('PAK’nSAVE','#FFD600',['Fruit and Vegetables','Meat','Dairy','Aisle 1 · Bakery, Deli, Eggs','Aisle 2 · Bread & Drinks','Aisle 3 · Cereals, Hot Drinks','Back Wall · Snacks','Aisle 4 · Baking, Herbs, Pasta','Aisle 5 · Canned, Pet','Aisle 6 · Baby, Care','Aisle 7 · Spreads, Sauces, Meals','Front Wall · Water, Drinks, Alcohol','Aisle 8 · Household, Toilet paper','Aisle 9 · International, Frozen']),
+ mk('Woolworths','#0b6b43',['Fruit and Vegetables','Bakery & Deli','Meat','Aisle 1 · Cereals, Spreads','Aisle 2 · Drinks, Sweets','Aisle 3 · Chips','Aisle 4 · Pasta, Herbs, Baking','Aisle 5 · Canned, Sauces','Aisle 6 · Care','Aisle 7 · Baby, Household, Pet','Aisle 8 · Bread, Dairy','Aisle 9 · Frozen, Ice cream']),
+ mk('New World','#CA1727',['Fruit and Vegetables','Meat','Aisle 1 · Cereals, Spreads','Aisle 2 · Drinks, Sweets','Aisle 3 · Chips','Aisle 4 · Pasta, Herbs, Baking','Aisle 5 · Canned, Sauces','Aisle 6 · Care, Baby','Aisle 7 · Household, Pet','Aisle 8 · Bread, Dairy','Aisle 9 · Frozen, Ice cream']),
+ mk('Moore Wilson’s','#00968E',['Everything'])],items:{},list:[]});
+let D;try{D=JSON.parse(localStorage.getItem(LS))}catch{}if(!D||!D.shops)D=DEF();
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch{}};
+const EM={'Fruit & Veg':'🍎 apple|🍌 banana|🍇 grapes|🍓 strawberries berries|🍊 orange mandarin|🍋 lemon lime|🍍 pineapple|🥭 mango|🍑 peach nectarine|🍒 cherries|🥝 kiwi|🍉 melon watermelon|🫐 blueberries|🥑 avocado|🥦 broccoli cauliflower|🥕 carrots|🌽 corn|🥔 potatoes|🍠 sweet potato kumara|🍅 tomatoes|🥒 cucumber zucchini|🥬 lettuce salad cabbage spinach|🧅 onion|🧄 garlic|🌶️ chilli|🫑 capsicum pepper|🍄 mushrooms|🍆 eggplant|🌿 herbs basil parsley mint|🫛 peas beans|🎃 pumpkin squash',
+'Meat & Fish':'🍗 chicken|🥩 beef steak mince|🥓 bacon|🍖 pork ham lamb|🌭 sausages|🐟 fish salmon tuna|🍤 prawns shrimp|🦃 turkey|🍔 burger patties',
+'Milk & Cheese':'🥛 milk|🧀 cheese|🧈 butter margarine|🥚 eggs|🍦 yoghurt cream|🥄 sour cream',
+'Bread':'🍞 bread toast|🥖 baguette|🥐 croissant|🥯 bagels|🥞 pancakes|🧇 waffles|🫓 wraps tortillas|🥧 pie pastry|🧁 muffins cake|🍩 donuts',
+'Grains':'🍚 rice|🍝 pasta spaghetti|🍜 noodles|🥣 cereal oats porridge muesli|🌾 flour|🫘 chickpeas lentils|🥜 nuts',
+'Drinks':'☕ coffee|🍵 tea|🧃 juice|🥤 soda cola|💧 water|🍺 beer cider|🍷 wine|🥂 champagne prosecco|🍸 spirits gin vodka|🧋 smoothie|⚡ energy drink',
+'Cupboard':'🧂 salt pepper spices|🍯 honey syrup jam|🫒 olive oil|🥫 canned tomatoes beans sauce|🥜 peanut butter|🍶 vinegar soy sauce|🌰 almonds|🍅 ketchup|🍝 pasta sauce|🧁 baking icing sugar',
+'Snacks':'🍫 chocolate|🍬 candy lollies|🍪 cookies biscuits|🍿 popcorn|🥨 pretzels crackers|🍟 chips crisps|🍰 dessert cake|🍮 pudding jelly',
+'Pets':'🐱 cat food litter treats|🐦 bird food|🐶 dog food',
+'Care':'🧴 lotion shampoo conditioner|🪥 toothbrush toothpaste|🧼 soap|🧻 toilet paper tissues|🩹 bandaids|💊 vitamins pain relief|🪒 razor|☀️ sunblock|🧖 face',
+'Household':'🧻 paper towels|🗑️ garbage bags|🧹 cleaning|🧽 sponge|🔋 batteries|💡 light bulb|🕯️ candles|🧺 laundry detergent|🧴 dishwashing|🧊 foil wrap',
+'Garden':'🌱 seeds|🪴 plant|🧰 tools|🌸 flowers',
+'Frozen':'🍕 pizza|🥟 dumplings|🍲 soup|🫐 frozen berries|🍦 ice cream|🥶 frozen vegetables|🍟 fries|🍗 nuggets wings',
+'Other':'🛒 other|📦 pack|🥫 can|🎁 gift|📝 note'};
+const ALL=Object.values(EM).flatMap(s=>s.split('|').map(x=>{const i=x.indexOf(' ');return[x.slice(0,i),x.slice(i+1)]}));
+const guess=n=>{const w=n.toLowerCase().split(/\s+/).filter(x=>x.length>2);for(const x of w)for(const[e,k]of ALL)if(k.split(' ').some(y=>y===x||y===x+'s'||x===y+'s'))return e;for(const x of w)for(const[e,k]of ALL)if(k.split(' ').some(y=>y.startsWith(x)))return e;return'🛒'};
+const S={view:'list',sheet:null,picker:null,menu:null,es:D.shops[0]&&D.shops[0].id,tab:0,last:D.shops[0]&&D.shops[0].id};
+const key=n=>n.trim().toLowerCase(),shopOf=id=>D.shops.find(s=>s.id===id);
+const tile=(k,done)=>{const it=D.items[k],en=D.list.find(x=>x.key===k);return `<div class="t${done?' done':''}" data-act="tick" data-k="${esc(k)}"><span class="e">${it.emoji}</span><div><b>${esc(it.name)}</b>${en.note?`<small>${esc(en.note)}</small>`:''}</div><i data-act="menu" data-k="${esc(k)}">⋮</i></div>`};
+function listView(){
+  const open=D.list.filter(x=>!x.done&&D.items[x.key]),done=D.list.filter(x=>x.done&&D.items[x.key]);let h='';
+  const groups=[...D.shops.map(s=>({s,e:open.filter(x=>D.items[x.key].shop===s.id)})),{s:{name:'Unsorted',color:'#6b7882',aisles:[]},e:open.filter(x=>!shopOf(D.items[x.key].shop))}];
+  for(const g of groups){if(!g.e.length)continue;h+=`<div class="sb" style="background:${g.s.color};color:${ink(g.s.color)}">${esc(g.s.name)}</div>`;
+    const one=g.s.aisles.length===1,used=new Set();
+    for(const a of g.s.aisles){const l=g.e.filter(x=>D.items[x.key].aisle===a.id);l.forEach(x=>used.add(x.key));if(l.length)h+=(one?'':`<div class="ai">${esc(a.name)}</div>`)+l.map(x=>tile(x.key)).join('')}
+    const r=g.e.filter(x=>!used.has(x.key));if(r.length)h+=`<div class="ai">Other</div>`+r.map(x=>tile(x.key)).join('')}
+  if(!open.length&&!done.length)h='<div class="empty">Nothing on the list.<br>Type what you need below.</div>';
+  if(done.length)h+=`<div class="rec"><h3><span>Recently used</span><button class="pill" data-act="clear">Clear</button></h3>${done.map(x=>tile(x.key,1)).join('')}</div>`;
+  return `<div class="hd"><div class="row"><span style="font-size:13px;color:#a8b0b8">${open.length} to get</span><button class="pill" data-act="settings">Shops &amp; aisles</button></div><h1>Robson Groceries</h1></div><div class="body">${h}</div><div class="add"><div class="sug" id="sug"></div><div class="inp"><input id="q" placeholder="I need …" autocomplete="off" enterkeyhint="done"><button class="fab" data-act="addq" aria-label="Add">+</button></div></div>`}
+function sugg(){const q=key($('#q').value),el=$('#sug');if(!q){el.innerHTML='';return}
+  const m=Object.keys(D.items).filter(k=>k.includes(q)).sort((a,b)=>(b.startsWith(q))-(a.startsWith(q))||a.localeCompare(b)).slice(0,6);
+  el.innerHTML=m.map(k=>{const i=D.items[k],s=shopOf(i.shop),a=s&&s.aisles.find(x=>x.id===i.aisle);return `<div class="s" data-act="addk" data-k="${esc(k)}"><span class="e">${i.emoji}</span><div><b>${esc(i.name)}</b><small>${s?esc(s.name):'Unsorted'}${a&&s.aisles.length>1?' · '+esc(a.name):''}</small></div></div>`}).join('')
+   +(m.includes(q)?'':`<div class="s" data-act="addnew"><span class="e">➕</span><div><b>Add “${esc($('#q').value.trim())}” as a new item</b><small>You’ll choose a shop and aisle</small></div></div>`)}
+function addKey(k){let e=D.list.find(x=>x.key===k);if(e){e.done=false}else D.list.push({key:k,done:false,note:''});save();S.view='list';render()}
+function newSheet(name){const s=shopOf(S.last)||D.shops[0];S.sheet={mode:'new',name,emoji:guess(name),shop:s.id,aisle:s.aisles.length===1?s.aisles[0].id:null};render()}
+function sheetView(){const h=S.sheet,s=shopOf(h.shop);
+  return `<div class="ov" data-act="close"><div class="sheet" data-stop><div class="row" style="justify-content:flex-start;gap:12px"><button class="eb" data-act="pick">${h.emoji}</button><div style="flex:1"><input class="nm" id="nm" value="${esc(h.name)}" style="margin:0"><div class="lbl">${h.mode==='new'?'New item':'Move item'} · tap the picture to change it</div></div></div>
+  <div class="lbl">Which shop?</div>${D.shops.map(x=>`<span class="chip${x.id===h.shop?' on':''}" style="${x.id===h.shop?`background:${x.color};color:${ink(x.color)}`:''}" data-act="sshop" data-id="${x.id}">${esc(x.name)}</span>`).join('')}
+  <div class="lbl">Which aisle?</div>${s.aisles.map(a=>`<div class="ar${a.id===h.aisle?' on':''}" data-act="saisle" data-id="${a.id}">${esc(a.name)}</div>`).join('')}
+  <button class="btn" data-act="sok"${h.aisle?'':' disabled'}>${h.mode==='new'?'Add to list — and remember this':'Save'}</button></div></div>`}
+function pickerView(){const t=Object.keys(EM)[S.tab];const qs=(S.pq||'').toLowerCase().trim();
+  const L=qs?ALL.filter(([e,k])=>k.includes(qs)):EM[t].split('|').map(x=>[x.slice(0,x.indexOf(' '))]);
+  return `<div class="ov" data-act="closep"><div class="sheet" data-stop><input class="nm" id="pq" placeholder="Search a picture (e.g. leaf, milk)" value="${esc(S.pq||'')}"><div class="tabs">${Object.keys(EM).map((k,i)=>`<span class="chip${i===S.tab&&!qs?' on':''}" data-act="tab" data-i="${i}">${k}</span>`).join('')}</div><div class="grid">${L.map(([e])=>`<button data-act="emoji" data-e="${e}">${e}</button>`).join('')}</div></div></div>`}
+function menuView(){const k=S.menu,i=D.items[k];return `<div class="ov" data-act="close"><div class="sheet" data-stop><div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:10px"><span style="font-size:34px">${i.emoji}</span><b style="font-size:18px">${esc(i.name)}</b></div>
+  <button class="mi" data-act="mpic">🖼️ Change picture</button><button class="mi" data-act="mmove">📍 Move to another shop or aisle</button><button class="mi" data-act="mnote">📝 Add a note (e.g. 2 bunches)</button><button class="mi" data-act="mdel">🗑️ Remove from list</button><button class="mi" data-act="mforget">❌ Forget this item completely</button></div></div>`}
+function settingsView(){const s=shopOf(S.es)||D.shops[0];S.es=s&&s.id;
+  return `<div class="hd"><div class="row"><button class="pill" data-act="back">‹ List</button><span><button class="pill" data-act="export">Backup</button> <button class="pill" data-act="import">Restore</button></span></div><h1>Shops &amp; aisles</h1></div><div class="body">
+  <div style="margin:6px 0">${D.shops.map(x=>`<span class="chip${x.id===S.es?' on':''}" style="background:${x.color};color:${ink(x.color)}" data-act="es" data-id="${x.id}">${esc(x.name)}</span>`).join('')}<span class="chip" data-act="shopadd">+ Shop</span></div>
+  ${s?`<div class="row" style="margin:4px 0 10px"><span class="lbl" style="margin:0">Colour <input type="color" id="sc" value="${s.color}" style="vertical-align:middle;border:0;background:none;width:34px;height:26px"></span><span><button class="pill" data-act="shopl">◀</button> <button class="pill" data-act="shopr">▶</button> <button class="pill" data-act="shopren">Rename</button> <button class="pill" data-act="shopdel">Delete</button></span></div>
+  <div class="lbl">Use ▲ ▼ to put the aisles in the order you walk them</div>${s.aisles.map((a,i)=>`<div class="er" style="border-left:4px solid ${s.color}"><span>${esc(a.name)}</span><button data-act="aup" data-i="${i}">▲</button><button data-act="adown" data-i="${i}">▼</button><button data-act="aren" data-i="${i}">✎</button><button data-act="adel" data-i="${i}">🗑</button></div>`).join('')}<button class="btn dim" data-act="aadd">+ Add aisle</button>`:''}</div><input type="file" id="imp" accept=".json" hidden>`}
+function render(){$('#app').innerHTML=(S.view==='list'?listView():settingsView())+(S.sheet?sheetView():'')+(S.picker?pickerView():'')+(S.menu?menuView():'')}
+const move=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t){return}
+  if(e.target.closest('[data-stop]')&&t.dataset.act==='close'&&!e.target.closest('[data-act]').closest('[data-stop]'))return;
+  const a=t.dataset.act,k=t.dataset.k,h=S.sheet;
+  if(a==='close'||a==='closep'){if(e.target.closest('[data-stop]')&&e.target!==t)return;if(a==='closep')S.picker=null;else{S.sheet=null;S.menu=null}return render()}
+  if(a==='tick'){const en=D.list.find(x=>x.key===k);en.done=!en.done;save();return render()}
+  if(a==='menu'){S.menu=k;return render()}
+  if(a==='addk')return addKey(k);
+  if(a==='addq'){const v=$('#q').value.trim();if(!v)return;const kk=key(v);return D.items[kk]?addKey(kk):newSheet(v)}
+  if(a==='addnew')return newSheet($('#q').value.trim());
+  if(a==='clear'){D.list=D.list.filter(x=>!x.done);save();return render()}
+  if(a==='settings'){S.view='settings';return render()}
+  if(a==='back'){S.view='list';return render()}
+  if(a==='sshop'){h.shop=t.dataset.id;const s=shopOf(h.shop);h.aisle=s.aisles.length===1?s.aisles[0].id:null;h.name=$('#nm').value;return render()}
+  if(a==='saisle'){h.aisle=t.dataset.id;h.name=$('#nm').value;return render()}
+  if(a==='pick'){h.name=$('#nm').value;S.picker={for:'sheet'};S.pq='';return render()}
+  if(a==='tab'){S.tab=+t.dataset.i;S.pq='';return render()}
+  if(a==='emoji'){const em=t.dataset.e;if(S.picker.for==='sheet')S.sheet.emoji=em;else{D.items[S.picker.k].emoji=em;save()}S.picker=null;return render()}
+  if(a==='sok'){const nm=$('#nm').value.trim()||h.name,kk=h.mode==='new'?key(nm):h.key;S.last=h.shop;
+    if(h.mode==='new'){D.items[kk]={name:nm,emoji:h.emoji,shop:h.shop,aisle:h.aisle};const en=D.list.find(x=>x.key===kk);if(en)en.done=false;else D.list.push({key:kk,done:false,note:''})}
+    else{Object.assign(D.items[kk],{name:nm,emoji:h.emoji,shop:h.shop,aisle:h.aisle})}
+    save();S.sheet=null;return render()}
+  if(a==='mpic'){S.picker={for:'item',k:S.menu};S.pq='';S.menu=null;return render()}
+  if(a==='mmove'){const i=D.items[S.menu];S.sheet={mode:'move',key:S.menu,name:i.name,emoji:i.emoji,shop:i.shop,aisle:i.aisle};S.menu=null;return render()}
+  if(a==='mnote'){const en=D.list.find(x=>x.key===S.menu),n=prompt('Note for this item',en.note||'');S.menu=null;if(n!==null){en.note=n.trim();save()}return render()}
+  if(a==='mdel'){D.list=D.list.filter(x=>x.key!==S.menu);S.menu=null;save();return render()}
+  if(a==='mforget'){if(confirm('Forget this item and its saved shop, aisle and picture?')){D.list=D.list.filter(x=>x.key!==S.menu);delete D.items[S.menu];save()}S.menu=null;return render()}
+  const s=shopOf(S.es);
+  if(a==='es'){S.es=t.dataset.id;return render()}
+  if(a==='shopadd'){const n=prompt('Shop name');if(n&&n.trim()){const x=mk(n.trim(),'#5d84c2',['Everything']);D.shops.push(x);S.es=x.id;save();render()}return}
+  if(a==='shopren'){const n=prompt('Shop name',s.name);if(n&&n.trim()){s.name=n.trim();save();render()}return}
+  if(a==='shopdel'){if(confirm('Delete '+s.name+'? Its items will move to Unsorted.')){D.shops=D.shops.filter(x=>x!==s);save();render()}return}
+  if(a==='shopl'||a==='shopr'){move(D.shops,D.shops.indexOf(s),a==='shopl'?-1:1);save();return render()}
+  if(a==='aup'||a==='adown'){move(s.aisles,+t.dataset.i,a==='aup'?-1:1);save();return render()}
+  if(a==='aren'){const x=s.aisles[+t.dataset.i],n=prompt('Aisle name',x.name);if(n&&n.trim()){x.name=n.trim();save();render()}return}
+  if(a==='adel'){const x=s.aisles[+t.dataset.i];if(confirm('Delete “'+x.name+'”? Items in it will show as Other.')){s.aisles.splice(+t.dataset.i,1);save();render()}return}
+  if(a==='aadd'){const n=prompt('New aisle name');if(n&&n.trim()){s.aisles.push({id:uid(),name:n.trim()});save();render()}return}
+  if(a==='export'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='shopping-backup.json';l.click();return}
+  if(a==='import'){$('#imp').click();return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q')sugg();if(e.target.id==='pq'){S.pq=e.target.value;const p=e.target.selectionStart;render();const n=$('#pq');n.focus();n.setSelectionRange(p,p)}if(e.target.id==='sc'){const s=shopOf(S.es);s.color=e.target.value}});
+document.addEventListener('change',e=>{if(e.target.id==='sc'){save();render()}if(e.target.id==='imp'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);if(x.shops&&x.items){D=x;save();S.es=D.shops[0]&&D.shops[0].id;render()}else alert('That file isn’t a shopping backup.')}catch{alert('Couldn’t read that file.')}})}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'){e.preventDefault();document.querySelector('[data-act=addq]').click()}});
+render();
+</script></body></html>
