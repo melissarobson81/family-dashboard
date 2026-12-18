@@ -47,6 +47,7 @@ h1{font:500 28px 'Outfit',sans-serif;margin-top:6px}
 .grid button{background:#2f3d47;border:0;border-radius:10px;font-size:30px;padding:8px 0;cursor:pointer}
 .er{display:flex;align-items:center;gap:6px;background:#2f3d47;border-radius:10px;padding:0 8px;min-height:42px;margin-bottom:4px;font-size:14px}
 .er span{flex:1;padding:6px 4px}.er button{background:none;border:0;font-size:17px;padding:8px;cursor:pointer;color:#cfd6dc}
+.chip.sel{background:#F26B6F;color:#fff}
 .mi{display:block;width:100%;text-align:left;background:#2f3d47;border:0;border-radius:10px;padding:13px 14px;margin-bottom:5px;font-size:15px;cursor:pointer}
 </style></head><body><div id="app"></div>
 <script>
@@ -55,9 +56,9 @@ const uid=()=>Math.random().toString(36).slice(2,9),LS='robson-shopping-v1';
 const lum=c=>{const n=parseInt(c.slice(1),16);return((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255},ink=c=>lum(c)>.62?'#15161a':'#fff';
 const mk=(n,c,a)=>({id:uid(),name:n,color:c,aisles:a.map(x=>({id:uid(),name:x}))});
 const DEF=()=>({shops:[
- mk('PAK’nSAVE','#FFD600',['Fruit and Vegetables','Meat','Dairy','Aisle 1 · Bakery, Deli, Eggs','Aisle 2 · Bread & Drinks','Aisle 3 · Cereals, Hot Drinks','Back Wall · Snacks','Aisle 4 · Baking, Herbs, Pasta','Aisle 5 · Canned, Pet','Aisle 6 · Baby, Care','Aisle 7 · Spreads, Sauces, Meals','Front Wall · Water, Drinks, Alcohol','Aisle 8 · Household, Toilet paper','Aisle 9 · International, Frozen']),
- mk('Woolworths','#0b6b43',['Fruit and Vegetables','Bakery & Deli','Meat','Aisle 1 · Cereals, Spreads','Aisle 2 · Drinks, Sweets','Aisle 3 · Chips','Aisle 4 · Pasta, Herbs, Baking','Aisle 5 · Canned, Sauces','Aisle 6 · Care','Aisle 7 · Baby, Household, Pet','Aisle 8 · Bread, Dairy','Aisle 9 · Frozen, Ice cream']),
- mk('New World','#CA1727',['Fruit and Vegetables','Meat','Aisle 1 · Cereals, Spreads','Aisle 2 · Drinks, Sweets','Aisle 3 · Chips','Aisle 4 · Pasta, Herbs, Baking','Aisle 5 · Canned, Sauces','Aisle 6 · Care, Baby','Aisle 7 · Household, Pet','Aisle 8 · Bread, Dairy','Aisle 9 · Frozen, Ice cream']),
+ mk('PAK’nSAVE','#FFD600',['Fruit and Vegetables','Meat & Seafood','Chilled & Dairy','Aisle 1 · Bakery, Nuts, Sweets, Eggs','Aisle 2 · Soft drinks, Bread products','Aisle 10 · Breakfast, Tea & Coffee, Food storage','Back Wall · Snacks','Aisle 9 · Baking, Herbs & Spices, Pasta & Rice','Aisle 3 · Pets, Mexican, Canned','Aisle 4 · Sanitary, Oral care, Shampoo','Aisle 8 · Spreads, Soup, Oil, Gravy','Aisle 7 · Chips, Biscuits, Crackers','Aisle 5 · Health, Personal care, International','Freezers · Frozen, Pastry, Ice cream','Front Wall · Water, Drinks, Alcohol','Aisle 6 · Cleaning, Kitchen, Toilet paper']),
+ mk('Woolworths','#0b6b43',['Fruit and Vegetables','Bakery & Deli','Meat & Seafood','Aisle 1 · Breakfast, Allergen-free','Aisle 2 · Snacks, Lifestyle drinks, Cordial','Aisle 3 · Water, Sweets, Spreads, Nuts','Aisle 4 · Chips, Soft drinks','Aisle 5 · Tea & Coffee, Crackers, Biscuits, Food storage','Aisle 6 · Pasta & Rice, Soups','Aisle 7 · International, Baking, Herbs & Spices, Oil, Gravy','Aisles 8 & 9 · Health, Personal care','Aisle 10 · Baby, Toys & Games','Chilled & Milk','Aisle 11 · Cleaning, Kitchen, Toilet paper','Aisle 12 · Hardware, Pets','Aisle 13 · Bread, Dairy, Eggs','Freezers · Frozen, Pastry, Ice cream']),
+ mk('New World','#CA1727',['Fruit and Vegetables','Meat','Aisle 1 · Tea & Coffee, Spreads','Aisle 2 · Crackers, Biscuits, Snacks, Baking','Aisle 3 · Condiments, Soups, Canned','Aisle 4 · Pasta & Rice','Aisle 5 · Water, Lifestyle drinks','Aisle 6 · Baby, Health, Personal care','Aisle 7 · Laundry, Pets','Aisle 8 · Bread, Dairy, Frozen, Ice cream']),
  mk('Moore Wilson’s','#00968E',['Everything'])],items:{},list:[]});
 let D;try{D=JSON.parse(localStorage.getItem(LS))}catch{}if(!D||!D.shops)D=DEF();
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch{}};
@@ -80,13 +81,14 @@ const guess=n=>{const w=n.toLowerCase().split(/\s+/).filter(x=>x.length>2);for(c
 const S={view:'list',sheet:null,picker:null,menu:null,es:D.shops[0]&&D.shops[0].id,tab:0,last:D.shops[0]&&D.shops[0].id};
 const key=n=>n.trim().toLowerCase(),shopOf=id=>D.shops.find(s=>s.id===id);
 const tile=(k,done)=>{const it=D.items[k],en=D.list.find(x=>x.key===k);return `<div class="t${done?' done':''}" data-act="tick" data-k="${esc(k)}"><span class="e">${it.emoji}</span><div><b>${esc(it.name)}</b>${en.note?`<small>${esc(en.note)}</small>`:''}</div><i data-act="menu" data-k="${esc(k)}">⋮</i></div>`};
+const byName=(x,y)=>D.items[x.key].name.localeCompare(D.items[y.key].name,'en',{sensitivity:'base'});
 function listView(){
   const open=D.list.filter(x=>!x.done&&D.items[x.key]),done=D.list.filter(x=>x.done&&D.items[x.key]);let h='';
   const groups=[...D.shops.map(s=>({s,e:open.filter(x=>D.items[x.key].shop===s.id)})),{s:{name:'Unsorted',color:'#6b7882',aisles:[]},e:open.filter(x=>!shopOf(D.items[x.key].shop))}];
   for(const g of groups){if(!g.e.length)continue;h+=`<div class="sb" style="background:${g.s.color};color:${ink(g.s.color)}">${esc(g.s.name)}</div>`;
     const one=g.s.aisles.length===1,used=new Set();
-    for(const a of g.s.aisles){const l=g.e.filter(x=>D.items[x.key].aisle===a.id);l.forEach(x=>used.add(x.key));if(l.length)h+=(one?'':`<div class="ai">${esc(a.name)}</div>`)+l.map(x=>tile(x.key)).join('')}
-    const r=g.e.filter(x=>!used.has(x.key));if(r.length)h+=`<div class="ai">Other</div>`+r.map(x=>tile(x.key)).join('')}
+    for(const a of g.s.aisles){const l=g.e.filter(x=>D.items[x.key].aisle===a.id).sort(byName);l.forEach(x=>used.add(x.key));if(l.length)h+=(one?'':`<div class="ai">${esc(a.name)}</div>`)+l.map(x=>tile(x.key)).join('')}
+    const r=g.e.filter(x=>!used.has(x.key)).sort(byName);if(r.length)h+=`<div class="ai">Other</div>`+r.map(x=>tile(x.key)).join('')}
   if(!open.length&&!done.length)h='<div class="empty">Nothing on the list.<br>Type what you need below.</div>';
   if(done.length)h+=`<div class="rec"><h3><span>Recently used</span><button class="pill" data-act="clear">Clear</button></h3>${done.map(x=>tile(x.key,1)).join('')}</div>`;
   return `<div class="hd"><div class="row"><span style="font-size:13px;color:#a8b0b8">${open.length} to get</span><button class="pill" data-act="settings">Shops &amp; aisles</button></div><h1>Robson Groceries</h1></div><div class="body">${h}</div><div class="add"><div class="sug" id="sug"></div><div class="inp"><input id="q" placeholder="I need …" autocomplete="off" enterkeyhint="done"><button class="fab" data-act="addq" aria-label="Add">+</button></div></div>`}
@@ -94,7 +96,7 @@ function sugg(){const q=key($('#q').value),el=$('#sug');if(!q){el.innerHTML='';r
   const m=Object.keys(D.items).filter(k=>k.includes(q)).sort((a,b)=>(b.startsWith(q))-(a.startsWith(q))||a.localeCompare(b)).slice(0,6);
   el.innerHTML=m.map(k=>{const i=D.items[k],s=shopOf(i.shop),a=s&&s.aisles.find(x=>x.id===i.aisle);return `<div class="s" data-act="addk" data-k="${esc(k)}"><span class="e">${i.emoji}</span><div><b>${esc(i.name)}</b><small>${s?esc(s.name):'Unsorted'}${a&&s.aisles.length>1?' · '+esc(a.name):''}</small></div></div>`}).join('')
    +(m.includes(q)?'':`<div class="s" data-act="addnew"><span class="e">➕</span><div><b>Add “${esc($('#q').value.trim())}” as a new item</b><small>You’ll choose a shop and aisle</small></div></div>`)}
-function addKey(k){let e=D.list.find(x=>x.key===k);if(e){e.done=false}else D.list.push({key:k,done:false,note:''});save();S.view='list';render()}
+function addKey(k){let e=D.list.find(x=>x.key===k);if(e){e.done=false;e.note=''}else D.list.push({key:k,done:false,note:''});save();S.view='list';render()}
 function newSheet(name){const s=shopOf(S.last)||D.shops[0];S.sheet={mode:'new',name,emoji:guess(name),shop:s.id,aisle:s.aisles.length===1?s.aisles[0].id:null};render()}
 function sheetView(){const h=S.sheet,s=shopOf(h.shop);
   return `<div class="ov" data-act="close"><div class="sheet" data-stop><div class="row" style="justify-content:flex-start;gap:12px"><button class="eb" data-act="pick">${h.emoji}</button><div style="flex:1"><input class="nm" id="nm" value="${esc(h.name)}" style="margin:0"><div class="lbl">${h.mode==='new'?'New item':'Move item'} · tap the picture to change it</div></div></div>
@@ -105,18 +107,27 @@ function pickerView(){const t=Object.keys(EM)[S.tab];const qs=(S.pq||'').toLower
   const L=qs?ALL.filter(([e,k])=>k.includes(qs)):EM[t].split('|').map(x=>[x.slice(0,x.indexOf(' '))]);
   return `<div class="ov" data-act="closep"><div class="sheet" data-stop><input class="nm" id="pq" placeholder="Search a picture (e.g. leaf, milk)" value="${esc(S.pq||'')}"><div class="tabs">${Object.keys(EM).map((k,i)=>`<span class="chip${i===S.tab&&!qs?' on':''}" data-act="tab" data-i="${i}">${k}</span>`).join('')}</div><div class="grid">${L.map(([e])=>`<button data-act="emoji" data-e="${e}">${e}</button>`).join('')}</div></div></div>`}
 function menuView(){const k=S.menu,i=D.items[k];return `<div class="ov" data-act="close"><div class="sheet" data-stop><div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:10px"><span style="font-size:34px">${i.emoji}</span><b style="font-size:18px">${esc(i.name)}</b></div>
-  <button class="mi" data-act="mpic">🖼️ Change picture</button><button class="mi" data-act="mmove">📍 Move to another shop or aisle</button><button class="mi" data-act="mnote">📝 Add a note (e.g. 2 bunches)</button><button class="mi" data-act="mdel">🗑️ Remove from list</button><button class="mi" data-act="mforget">❌ Forget this item completely</button></div></div>`}
+  <button class="mi" data-act="mpic">🖼️ Change picture</button><button class="mi" data-act="mmove">📍 Move to another shop or aisle</button><button class="mi" data-act="mdet">📝 Details (quantity, type…)</button><button class="mi" data-act="mdel">🗑️ Remove from list</button><button class="mi" data-act="mforget">❌ Forget this item completely</button></div></div>`}
 function settingsView(){const s=shopOf(S.es)||D.shops[0];S.es=s&&s.id;
   return `<div class="hd"><div class="row"><button class="pill" data-act="back">‹ List</button><span><button class="pill" data-act="export">Backup</button> <button class="pill" data-act="import">Restore</button></span></div><h1>Shops &amp; aisles</h1></div><div class="body">
   <div style="margin:6px 0">${D.shops.map(x=>`<span class="chip${x.id===S.es?' on':''}" style="background:${x.color};color:${ink(x.color)}" data-act="es" data-id="${x.id}">${esc(x.name)}</span>`).join('')}<span class="chip" data-act="shopadd">+ Shop</span></div>
   ${s?`<div class="row" style="margin:4px 0 10px"><span class="lbl" style="margin:0">Colour <input type="color" id="sc" value="${s.color}" style="vertical-align:middle;border:0;background:none;width:34px;height:26px"></span><span><button class="pill" data-act="shopl">◀</button> <button class="pill" data-act="shopr">▶</button> <button class="pill" data-act="shopren">Rename</button> <button class="pill" data-act="shopdel">Delete</button></span></div>
   <div class="lbl">Use ▲ ▼ to put the aisles in the order you walk them</div>${s.aisles.map((a,i)=>`<div class="er" style="border-left:4px solid ${s.color}"><span>${esc(a.name)}</span><button data-act="aup" data-i="${i}">▲</button><button data-act="adown" data-i="${i}">▼</button><button data-act="aren" data-i="${i}">✎</button><button data-act="adel" data-i="${i}">🗑</button></div>`).join('')}<button class="btn dim" data-act="aadd">+ Add aisle</button>`:''}</div><input type="file" id="imp" accept=".json" hidden>`}
-function render(){$('#app').innerHTML=(S.view==='list'?listView():settingsView())+(S.sheet?sheetView():'')+(S.picker?pickerView():'')+(S.menu?menuView():'')}
+const NUMS=['1','2','3','4','5','8','10'],build=(q,t)=>[q,t].filter(Boolean).join(' ');
+function parse(s){s=(s||'').trim();const m=s.match(/^(\d+(?:\.\d+)?\s?(?:kg|g|l|ml)?)(?:\s+(.*))?$/i);return m?{qty:m[1].replace(/\s+/g,''),type:(m[2]||'').trim()}:{qty:'',type:s}}
+function saveDet(){const{k,text}=S.det,en=D.list.find(x=>x.key===k),i=D.items[k],p=parse(text);if(en)en.note=text.trim();
+  if(i&&p.type&&!(i.opts||[]).some(o=>o.toLowerCase()===p.type.toLowerCase()))i.opts=(i.opts||[]).concat(p.type);S.det=null;save()}
+function detView(){const k=S.det.k,i=D.items[k],p=parse(S.det.text);
+  return `<div class="ov" data-act="close"><div class="sheet" data-stop><div class="row"><b style="font:500 24px 'Outfit',sans-serif">${esc(i.name)}</b><button class="pill" data-act="detok">Done</button></div>
+  <input class="nm" id="dtl" value="${esc(S.det.text)}" placeholder="Type a quantity, weight or kind…" style="margin-top:12px"><div class="lbl">Details for ${esc(i.name)}</div>
+  ${NUMS.map(n=>`<span class="chip${p.qty===n?' sel':''}" data-act="dq" data-v="${n}">${n}</span>`).join('')}${(i.opts||[]).map(o=>`<span class="chip${p.type.toLowerCase()===o.toLowerCase()?' sel':''}" data-act="dt" data-v="${esc(o)}">${esc(o)}</span>`).join('')}
+  <div class="lbl" style="margin-top:6px">Type a new kind (like Red) and tap Done. It becomes a button for ${esc(i.name)}.</div></div></div>`}
+function render(){$('#app').innerHTML=(S.view==='list'?listView():settingsView())+(S.sheet?sheetView():'')+(S.picker?pickerView():'')+(S.menu?menuView():'')+(S.det?detView():'')}
 const move=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t){return}
   if(e.target.closest('[data-stop]')&&t.dataset.act==='close'&&!e.target.closest('[data-act]').closest('[data-stop]'))return;
   const a=t.dataset.act,k=t.dataset.k,h=S.sheet;
-  if(a==='close'||a==='closep'){if(e.target.closest('[data-stop]')&&e.target!==t)return;if(a==='closep')S.picker=null;else{S.sheet=null;S.menu=null}return render()}
+  if(a==='close'||a==='closep'){if(e.target.closest('[data-stop]')&&e.target!==t)return;if(a==='closep')S.picker=null;else{if(S.det)saveDet();S.sheet=null;S.menu=null}return render()}
   if(a==='tick'){const en=D.list.find(x=>x.key===k);en.done=!en.done;save();return render()}
   if(a==='menu'){S.menu=k;return render()}
   if(a==='addk')return addKey(k);
@@ -131,12 +142,14 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='tab'){S.tab=+t.dataset.i;S.pq='';return render()}
   if(a==='emoji'){const em=t.dataset.e;if(S.picker.for==='sheet')S.sheet.emoji=em;else{D.items[S.picker.k].emoji=em;save()}S.picker=null;return render()}
   if(a==='sok'){const nm=$('#nm').value.trim()||h.name,kk=h.mode==='new'?key(nm):h.key;S.last=h.shop;
-    if(h.mode==='new'){D.items[kk]={name:nm,emoji:h.emoji,shop:h.shop,aisle:h.aisle};const en=D.list.find(x=>x.key===kk);if(en)en.done=false;else D.list.push({key:kk,done:false,note:''})}
+    if(h.mode==='new'){D.items[kk]={name:nm,emoji:h.emoji,shop:h.shop,aisle:h.aisle};const en=D.list.find(x=>x.key===kk);if(en){en.done=false;en.note=''}else D.list.push({key:kk,done:false,note:''})}
     else{Object.assign(D.items[kk],{name:nm,emoji:h.emoji,shop:h.shop,aisle:h.aisle})}
     save();S.sheet=null;return render()}
   if(a==='mpic'){S.picker={for:'item',k:S.menu};S.pq='';S.menu=null;return render()}
   if(a==='mmove'){const i=D.items[S.menu];S.sheet={mode:'move',key:S.menu,name:i.name,emoji:i.emoji,shop:i.shop,aisle:i.aisle};S.menu=null;return render()}
-  if(a==='mnote'){const en=D.list.find(x=>x.key===S.menu),n=prompt('Note for this item',en.note||'');S.menu=null;if(n!==null){en.note=n.trim();save()}return render()}
+  if(a==='mdet'){const en=D.list.find(x=>x.key===S.menu);S.det={k:S.menu,text:en.note||''};S.menu=null;return render()}
+  if(a==='detok'){saveDet();return render()}
+  if(a==='dq'||a==='dt'){const p=parse(S.det.text),v=t.dataset.v;S.det.text=a==='dq'?build(p.qty===v?'':v,p.type):build(p.qty,p.type.toLowerCase()===v.toLowerCase()?'':v);return render()}
   if(a==='mdel'){D.list=D.list.filter(x=>x.key!==S.menu);S.menu=null;save();return render()}
   if(a==='mforget'){if(confirm('Forget this item and its saved shop, aisle and picture?')){D.list=D.list.filter(x=>x.key!==S.menu);delete D.items[S.menu];save()}S.menu=null;return render()}
   const s=shopOf(S.es);
@@ -152,7 +165,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='export'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='shopping-backup.json';l.click();return}
   if(a==='import'){$('#imp').click();return}
 });
-document.addEventListener('input',e=>{if(e.target.id==='q')sugg();if(e.target.id==='pq'){S.pq=e.target.value;const p=e.target.selectionStart;render();const n=$('#pq');n.focus();n.setSelectionRange(p,p)}if(e.target.id==='sc'){const s=shopOf(S.es);s.color=e.target.value}});
+document.addEventListener('input',e=>{if(e.target.id==='dtl')S.det.text=e.target.value;if(e.target.id==='q')sugg();if(e.target.id==='pq'){S.pq=e.target.value;const p=e.target.selectionStart;render();const n=$('#pq');n.focus();n.setSelectionRange(p,p)}if(e.target.id==='sc'){const s=shopOf(S.es);s.color=e.target.value}});
 document.addEventListener('change',e=>{if(e.target.id==='sc'){save();render()}if(e.target.id==='imp'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);if(x.shops&&x.items){D=x;save();S.es=D.shops[0]&&D.shops[0].id;render()}else alert('That file isn’t a shopping backup.')}catch{alert('Couldn’t read that file.')}})}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'){e.preventDefault();document.querySelector('[data-act=addq]').click()}});
 render();
