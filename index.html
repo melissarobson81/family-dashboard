@@ -348,19 +348,19 @@ const TTD={"to":{"st":["Porirua","Kenepuru","Linden","Tawa","Redwood","Takapu Ro
 const f24=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),dtype=d=>d.getDay()===0?'sun':d.getDay()===6?'sat':'weekday';
 function tw(){if(!S.cur)return;$('#trwxi').textContent=S.cur[0];$('#trwxt').textContent=S.cur[1]+'° · '+CONFIG.place}
 function trains(){
-  const now=new Date(),nm=now.getHours()*60+now.getMinutes(),real=dtype(now),dir=S.tdir||'to',day=S.tday||real,T=TTD[dir],st=T.st,iT=st.indexOf('Tawa'),iR=st.indexOf('Redwood');
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes(),real=dtype(now),dir=S.tdir||'to',day=S.tday||real,T=TTD[dir],st=T.st,iT=st.indexOf('Tawa'),iR=st.indexOf('Takapu Road');
   const ok=x=>x.t[iT]!=null&&x.t[iR]!=null,tl=T[real].filter(ok);
   document.querySelectorAll('#v-trains [data-td]').forEach(b=>b.classList.toggle('on',b.dataset.td===dir));
   document.querySelectorAll('#v-trains [data-tday]').forEach(b=>b.classList.toggle('on',b.dataset.tday===day));
-  $('#trcards').innerHTML=(dir==='to'?[['Tawa',iT],['Redwood',iR]]:[['Wellington',0]]).map(([n,i])=>{
+  $('#trcards').innerHTML=(dir==='to'?[['Tawa',iT],['Takapu Road',iR]]:[['Wellington',0]]).map(([n,i])=>{
     const L=tl.filter(x=>x.t[i]>=nm),a=L[0];
     if(!a)return `<div class="card"><div class="lbl">Next from <b>${n}</b></div><div class="note">No more trains today</div></div>`;
-    return `<div class="card"><div class="lbl">Next from <b style="color:#fff">${n}</b></div><div class="big">${f24(a.t[i])}</div><div class="min">in ${a.t[i]-nm} min</div>${dir==='from'?`<div class="note" style="margin:-6px 0 10px">Reaches Redwood ${f24(a.t[iR])}, Tawa ${f24(a.t[iT])}</div>`:''}<div class="later">${L.slice(1,4).map(x=>`<span>${f24(x.t[i])}</span>`).join('')}</div></div>`}).join('');
+    return `<div class="card"><div class="lbl">Next from <b style="color:#fff">${n}</b></div><div class="big">${f24(a.t[i])}</div><div class="min">in ${a.t[i]-nm} min</div>${dir==='from'?`<div class="note" style="margin:-6px 0 10px">Reaches Takapu Road ${f24(a.t[iR])}, Tawa ${f24(a.t[iT])}</div>`:''}<div class="later">${L.slice(1,4).map(x=>`<span>${f24(x.t[i])}</span>`).join('')}</div></div>`}).join('');
   const list=T[day].filter(ok),N=10;let b=day===real?list.findIndex(x=>x.t[iT]>=nm)-1:list.findIndex(x=>x.t[iT]>=360);if(b<-1)b=list.length-N;b=Math.max(0,b);
   const s=Math.min(Math.max(0,b+(S.toff||0)),Math.max(0,list.length-N));S.toff=s-b;const cols=list.slice(s,s+N);
   $('#trtable').innerHTML='<tr><th></th>'+cols.map(x=>`<th>${x.f?'Fri only':''}</th>`).join('')+'</tr>'
     +st.map((n,i)=>`<tr class="${i===iT||i===iR?'hl':''}"><td class="st">${n}</td>${cols.map(x=>`<td class="${day===real&&x.t[iT]<nm?'past':''}">${x.t[i]!=null?f24(x.t[i]):'–'}</td>`).join('')}</tr>`).join('');
-  $('#trnote').textContent='Kāpiti Line · timetable valid from 16 May 2025 · public holidays use the Sunday timetable · trains that skip Tawa and Redwood are hidden';
+  $('#trnote').textContent='Kāpiti Line · timetable valid from 16 May 2025 · public holidays use the Sunday timetable · trains that skip Tawa and Takapu Road are hidden';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#v-trains [data-td],#v-trains [data-tday],#v-trains [data-toff]');if(!b)return;
   if(b.dataset.td){S.tdir=b.dataset.td;S.toff=0}if(b.dataset.tday){S.tday=b.dataset.tday;S.toff=0}if(b.dataset.toff)S.toff=(S.toff||0)+ +b.dataset.toff;trains()});
